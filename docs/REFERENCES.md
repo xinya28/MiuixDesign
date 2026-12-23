@@ -20,11 +20,11 @@
 |---|---|
 | <code>miuix-ui/.../theme/Colors.kt</code>：[lightColorScheme / darkColorScheme](https://github.com/compose-miuix-ui/miuix/blob/7073c7f327e3cbc220f137ab2691fdcd34d76538/miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/theme/Colors.kt) | 默认主色 <code>#3482FF</code> / <code>#277AF7</code>；页面、卡片、文字、分割线、禁用态等 token 映射到 <code>site/assets/css/miuix.css</code> 的 CSS 变量 |
 | <code>miuix-ui/.../basic/Switch.kt</code>：[Switch.kt](https://github.com/compose-miuix-ui/miuix/blob/7073c7f327e3cbc220f137ab2691fdcd34d76538/miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/basic/Switch.kt) | 主动核对样式中的轨道 49×28、滑块 20、起点 4、行程 21 以及禁用态配色；<code>.m-switch</code> 按同样尺寸用 CSS 实现 |
-| 官方浅 / 深色截图 | 页面结构、分组标题、行高、右对齐开关、圆角、底部导航胶囊、粉彩 About 与 Theme Settings 预览卡 |
+| 官方浅 / 深色截图 | 页面结构、分组标题、行高、右对齐开关、圆角、底部导航胶囊、粉彩 About 与 Theme Settings 预览卡；对应界面文案全部译为简体中文 |
 
 ### 实现方式与边界
 
-- 本项目的 HTML、CSS、SVG 图标、Canvas 以外的 JavaScript 交互全部为原创 Web 代码。没有复制 Miuix 的 Kotlin 源文件、APK、品牌 Logo、截图或其它受保护素材。
+- 本项目的 HTML、CSS、SVG 图标与 JavaScript 交互全部为原创 Web 代码。没有复制 Miuix 的 Kotlin 源文件、APK、品牌 Logo、截图或其它受保护素材。
 - 这是“按 Miuix 设计语言重写的 Web 展示”，不是 Miuix 的 Web 版或 Compose Multiplatform 组件库发布。
 - Miuix 的公开源码头部带有 <code>SPDX-License-Identifier: Apache-2.0</code>；引用的名称与设计归其作者所有。
 
@@ -48,7 +48,8 @@
 - 本阶段采用：
   - 5 步 OOBE：欢迎 → 外观 → 隐私 / 本地数据确认（未确认不能继续）→ 偏好 → 完成；可返回、可跳过、可重新开始。
   - 进度计数 <code>1 / 5</code>、返回与退出矢量图标、完成页摘要。
-- 本阶段**没有采用**其 Oklab 扩散辉光着色器；新的欢迎 / 完成页采用 Miuix 官方 About 的粉彩渐变。渲染代码与着色器未复制。
+  - 进入 OOBE 前的开屏动画采用原创的 Miuix 粉彩流光实现：柔和粉彩渐变、斜向流光、三层圆角扩散环、图标缩放入场、标题上浮与蓝色进度条，约 2.9 秒后自动进入欢迎步骤，可跳过或由减弱动效设置缩短。
+- 本阶段**没有采用**其 Oklab 扩散辉光着色器；欢迎 / 完成页与开屏动画都使用 Miuix 官方 About 的粉彩渐变与项目原创 CSS 动画。渲染代码与着色器未复制。
 
 ## 5. InstallerX-Revived — About / Installer 信息结构
 

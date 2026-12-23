@@ -12,6 +12,12 @@ if (!executablePath) throw new Error('No browser found; set BROWSER_PATH.');
 const browser = await chromium.launch({ executablePath, headless: true });
 const base = pathToFileURL(path.join(root, 'site', 'index.html')).href;
 const snap = async (page, name) => { await page.waitForTimeout(430); await page.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 90, animations: 'disabled' }); console.log('captured', name); };
+// Normal-motion context for the OOBE opening animation frame.
+const motion = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
+const motionPage = await motion.newPage();
+await motionPage.goto(base + '#/oobe', { waitUntil: 'load' }); await motionPage.locator('.intro-splash').waitFor();
+await motionPage.waitForTimeout(940); await motionPage.screenshot({ path: path.join(out, 'oobe-splash.jpg'), type: 'jpeg', quality: 90 }); console.log('captured oobe-splash');
+await motion.close();
 const desktop = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 const page = await desktop.newPage();
 await page.goto(base + '#/home', { waitUntil: 'load' }); await page.evaluate(() => localStorage.clear());
@@ -30,7 +36,7 @@ await page.locator('[data-action="oobe-next"]').click(); await page.locator('.oo
 await page.locator('[data-action="oobe-next"]').click(); await page.locator('.oobe-finish').waitFor(); await snap(page, 'oobe-finish');
 // Go to Theme Settings and switch to dark for dark screenshots
 await page.goto(base + '#/theme', { waitUntil: 'load' }); await page.waitForTimeout(250);
-await page.locator('.theme-preview-card', { hasText: 'Dark Mode' }).click(); await page.waitForTimeout(300); await snap(page, 'theme-dark');
+await page.locator('.theme-preview-card', { hasText: '深色模式' }).click(); await page.waitForTimeout(300); await snap(page, 'theme-dark');
 await page.goto(base + '#/home', { waitUntil: 'load' }); await snap(page, 'home-dark');
 await page.goto(base + '#/about', { waitUntil: 'load' }); await snap(page, 'about-dark');
 await desktop.close();

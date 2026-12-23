@@ -27,21 +27,21 @@ await go('home');
 await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(220);
-assert.equal(await page.title(), 'Home · MiuixDesign');
-assert.equal(await page.locator('.page-title').innerText(), 'Home');
+assert.equal(await page.title(), '首页 · MiuixDesign');
+assert.equal(await page.locator('.page-title').innerText(), '首页');
 assert.equal(await cssVar('--surface'), '#F7F7F7');
 assert.equal(await cssVar('--primary'), '#3482FF');
 assert.equal(await page.locator('.bottom-nav .nav-item').count(), 5);
-assert.equal(await page.locator('.bottom-nav .nav-item.is-active').innerText(), 'Home');
+assert.equal(await page.locator('.bottom-nav .nav-item.is-active').innerText(), '首页');
 const swBox = await page.locator('.demo-switches .m-switch').first().boundingBox();
 assert.ok(Math.abs(swBox.width - 49) < 0.6 && Math.abs(swBox.height - 28) < 0.6, 'switch must be 49×28');
-ok('default Home, Miuix tokens, 5-tab floating nav and 49×28 switch geometry');
+ok('首页、Miuix token、5 项悬浮导航与 49×28 开关几何');
 
 // Home search + interactive showcase
 assert.equal(await visibleBlocks(), 6);
 await page.locator('#homeSearch').fill('checkbox');
 assert.equal(await visibleBlocks(), 1);
-assert.match(await page.locator('.home-block:visible .section-label').innerText(), /Checkbox/);
+assert.match(await page.locator('.home-block:visible .section-label').innerText(), /复选框/);
 await page.locator('#homeSearch').fill('zzzz-nothing');
 assert.equal(await visibleBlocks(), 0);
 assert.equal(await page.locator('#homeNoResults').isVisible(), true);
@@ -58,11 +58,11 @@ const range = page.locator('input[data-range="home.slider"]');
 await range.evaluate(el => { el.value = '74'; el.dispatchEvent(new Event('input', { bubbles: true })); });
 assert.equal(await page.locator('[data-range-output]').innerText(), '74%');
 assert.equal(await page.locator('[data-progress-bar]').evaluate(el => el.style.width), '74%');
-await page.locator('.home-button-grid .m-button--primary', { hasText: 'Submit' }).click();
-await waitToast('Submit pressed');
+await page.locator('.home-button-grid .m-button--primary', { hasText: '提交' }).click();
+await waitToast('已点击提交');
 await page.locator('[data-dialog="demo"]').click();
 await page.locator('.dialog').waitFor();
-assert.match(await page.locator('.dialog__title').innerText(), /Miuix Dialog/);
+assert.match(await page.locator('.dialog__title').innerText(), /Miuix 对话框/);
 await page.keyboard.press('Escape');
 await page.locator('.overlay').waitFor({ state: 'detached' });
 await page.locator('.home-overlays [data-action="open-sheet"]').click();
@@ -70,12 +70,12 @@ await page.locator('.sheet').waitFor();
 assert.equal(await page.locator('.sheet .sheet__row').count(), 6);
 await page.keyboard.press('Escape');
 await page.locator('.overlay').waitFor({ state: 'detached' });
-ok('Home search, switch, tri-state checkbox, slider, button, dialog and sheet');
+ok('首页搜索、开关、三态复选、滑块、按钮、对话框与底部面板');
 
 // Settings
 await go('settings');
-assert.equal(await page.locator('.page-title').innerText(), 'Settings');
-assert.equal(await page.locator('.bottom-nav .nav-item.is-active').innerText(), 'Settings');
+assert.equal(await page.locator('.page-title').innerText(), '设置');
+assert.equal(await page.locator('.bottom-nav .nav-item.is-active').innerText(), '设置');
 const firstCard = await page.locator('.settings-top').boundingBox();
 const showFps = page.locator('[data-path="settings.showFps"]');
 const fpsBox = await showFps.boundingBox();
@@ -84,7 +84,7 @@ await showFps.click();
 assert.equal(await page.locator('[data-path="settings.showFps"]').getAttribute('aria-checked'), 'true');
 await page.locator('[data-action="cycle"][data-path="settings.titleStyle"]').click();
 assert.equal(await page.locator('html').getAttribute('data-title-style'), 'compact');
-assert.match(await page.locator('[data-path="settings.titleStyle"]').innerText(), /Compact/);
+assert.match(await page.locator('[data-path="settings.titleStyle"]').innerText(), /紧凑/);
 await page.locator('[data-action="cycle"][data-path="settings.titleStyle"]').click();
 assert.equal(await page.locator('html').getAttribute('data-title-style'), 'large');
 await page.locator('[data-path="settings.showNav"]').click();
@@ -101,17 +101,17 @@ await page.waitForFunction(() => location.hash === '#/home');
 await page.locator('#fpsPill').waitFor();
 await page.waitForFunction(() => /\d+ FPS/.test(document.querySelector('#fpsPill')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
 assert.match(await page.locator('#fpsPill').innerText(), /FPS/);
-ok('Settings rows, right-aligned switches, layout controls and live FPS pill');
+ok('设置页行、右对齐开关、布局控制与实时 FPS');
 
 // Theme Settings
 await go('theme');
-assert.equal(await page.locator('.page-title').innerText(), 'Theme Settings');
+assert.equal(await page.locator('.page-title').innerText(), '主题设置');
 assert.equal(await page.locator('.bottom-nav').count(), 0);
-assert.equal(await page.locator('.theme-preview-card.is-active .theme-preview-card__caption').innerText(), 'Light Mode');
-await page.locator('.theme-preview-card', { hasText: 'Dark Mode' }).click();
+assert.equal(await page.locator('.theme-preview-card.is-active .theme-preview-card__caption').innerText(), '浅色模式');
+await page.locator('.theme-preview-card', { hasText: '深色模式' }).click();
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-assert.equal(await page.locator('.theme-preview-card.is-active .theme-preview-card__caption').innerText(), 'Dark Mode');
-await page.locator('.theme-preview-card', { hasText: 'Light Mode' }).click();
+assert.equal(await page.locator('.theme-preview-card.is-active .theme-preview-card__caption').innerText(), '深色模式');
+await page.locator('.theme-preview-card', { hasText: '浅色模式' }).click();
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
 await page.locator('[data-path="dynamicColor"]').click();
 assert.equal(await page.locator('html').getAttribute('data-dynamic-color'), 'on');
@@ -120,10 +120,10 @@ await page.locator('[data-path="dynamicColor"]').click();
 assert.equal(await cssVar('--primary'), '#3482FF');
 await page.locator('[data-action="toggle-follow"]').click();
 assert.equal(await page.locator('[data-action="toggle-follow"]').getAttribute('aria-checked'), 'true');
-await page.locator('.theme-preview-card', { hasText: 'Dark Mode' }).click();
+await page.locator('.theme-preview-card', { hasText: '深色模式' }).click();
 assert.equal(await page.locator('[data-action="toggle-follow"]').getAttribute('aria-checked'), 'false');
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-await page.locator('.theme-preview-card', { hasText: 'Light Mode' }).click();
+await page.locator('.theme-preview-card', { hasText: '浅色模式' }).click();
 await page.locator('[data-path="squircle"]').click();
 assert.equal(await page.locator('html').getAttribute('data-squircle'), 'off');
 assert.equal(await cssVar('--radius-card'), '16px');
@@ -135,70 +135,80 @@ await page.locator('[data-path="reduceMotion"]').click();
 assert.equal(await page.locator('html').getAttribute('data-motion'), 'off');
 await page.locator('[data-path="reduceMotion"]').click();
 await page.locator('html').evaluate(el => {});
-ok('Theme Settings previews, Follow System, Dynamic Color, squircle, blur and reduced motion');
+ok('主题设置：模式预览、跟随系统、动态色彩、超椭圆、模糊与减弱动效');
 
 // persistence: dark theme survives reload
-await page.locator('.theme-preview-card', { hasText: 'Dark Mode' }).click();
+await page.locator('.theme-preview-card', { hasText: '深色模式' }).click();
 await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(180);
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-await page.locator('.theme-preview-card', { hasText: 'Light Mode' }).click();
-ok('theme preference persists across reload');
+await page.locator('.theme-preview-card', { hasText: '浅色模式' }).click();
+ok('主题偏好刷新后保留');
 
-// OOBE complete walk
+// OOBE splash + complete walk
 await go('home');
 await page.locator('.bottom-nav a[data-nav="oobe"]').click();
-await page.waitForFunction(() => location.hash === '#/oobe');
-await page.locator('.about-title', { hasText: 'MiuixDesign' }).waitFor();
+await page.waitForFunction(() => location.hash === '#/oobe' && !!document.querySelector('.intro-splash'));
+assert.equal(await page.title(), '首次启动引导 · MiuixDesign');
 assert.equal(await page.locator('.bottom-nav').count(), 0);
-assert.match(await page.locator('.oobe-progress-label').innerText(), /1 \/ 5/);
+assert.match(await page.locator('.intro-splash').innerText(), /跳过动画/);
+assert.match(await page.locator('.intro-splash').innerText(), /正在准备你的首次体验/);
+assert.equal(await page.locator('.intro-splash .intro-ring').count(), 3);
+assert.equal(await page.locator('.intro-splash__stream').evaluate(el => getComputedStyle(el).animationName), 'introSweep');
+assert.equal(await page.locator('.intro-logo-wrap .about-app-icon').evaluate(el => getComputedStyle(el).animationName), 'introLogoIn');
+// reduced-motion context: timer shortens to 1.1s, but the transition must still be automatic
+await page.locator('.oobe-cover').waitFor({ state: 'visible', timeout: 4000 });
+assert.equal(await page.locator('.intro-splash').count(), 0);
+assert.equal(await page.locator('.oobe-progress-label').innerText(), '1 / 5');
 await page.locator('[data-action="oobe-next"]').click();
-assert.match(await page.locator('.oobe-title').innerText(), /Choose your mode/);
+assert.match(await page.locator('.oobe-title').innerText(), /选择你的外观模式/);
 assert.equal(await page.locator('.oobe-step .theme-preview-card').count(), 2);
-await page.locator('.oobe-step .theme-preview-card', { hasText: 'Dark Mode' }).click();
+await page.locator('.oobe-step .theme-preview-card', { hasText: '深色模式' }).click();
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-await page.locator('.oobe-step .theme-preview-card', { hasText: 'Light Mode' }).click();
+await page.locator('.oobe-step .theme-preview-card', { hasText: '浅色模式' }).click();
 assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
 await page.locator('[data-action="oobe-next"]').click();
-assert.match(await page.locator('.oobe-title').innerText(), /Bright, with boundaries/);
+assert.match(await page.locator('.oobe-title').innerText(), /明亮，但有边界/);
 assert.equal(await page.locator('[data-action="oobe-next"]').isDisabled(), true);
 await page.locator('.consent-row').click();
 await page.waitForFunction(() => document.querySelector('[data-action="oobe-next"]')?.disabled === false);
 assert.equal(await page.locator('.consent-row .m-check').getAttribute('aria-checked'), 'true');
 await page.locator('[data-action="oobe-next"]').click();
-assert.match(await page.locator('.oobe-title').innerText(), /Make it yours/);
+assert.match(await page.locator('.oobe-title').innerText(), /让它更像你/);
 await page.locator('[data-path="oobe.haptics"]').click();
 assert.equal(await page.locator('[data-path="oobe.haptics"]').getAttribute('aria-checked'), 'false');
 await page.locator('[data-action="oobe-next"]').click();
-assert.match(await page.locator('.oobe-title').innerText(), /All set/);
+assert.match(await page.locator('.oobe-title').innerText(), /一切就绪/);
 await page.locator('.oobe-actions [data-action="oobe-prev"]').click();
-assert.match(await page.locator('.oobe-title').innerText(), /Make it yours/);
+assert.match(await page.locator('.oobe-title').innerText(), /让它更像你/);
 await page.locator('[data-action="oobe-next"]').click();
 await page.locator('[data-action="oobe-finish"]').click();
 await page.waitForFunction(() => location.hash === '#/home');
 assert.equal(await page.locator('.bottom-nav').count(), 1);
-// Opening OOBE again restarts from step 1
+// Opening OOBE again replays the splash; skip leads to step 1
 await page.locator('.bottom-nav a[data-nav="oobe"]').click();
-await page.waitForFunction(() => location.hash === '#/oobe' && !!document.querySelector('.oobe-progress-label'));
+await page.waitForFunction(() => location.hash === '#/oobe' && !!document.querySelector('.intro-splash'));
+await page.locator('[data-action="oobe-intro-skip"]').click();
+await page.waitForFunction(() => !!document.querySelector('.oobe-progress-label'));
 assert.match(await page.locator('.oobe-progress-label').innerText(), /1 \/ 5/);
-ok('OOBE: 5 steps, mode preview, privacy gate, preference switch, finish and restart');
+ok('OOBE：开屏流光动画可自动过渡与跳过，5 步中文流程完整');
 
 // Installer
 await go('installer');
-assert.equal(await page.locator('.page-title').innerText(), 'Installer');
+assert.equal(await page.locator('.page-title').innerText(), '安装器');
 await page.locator('[data-action="set-path"][data-value="preserve"]').click();
 assert.equal(await page.locator('[data-action="set-path"][data-value="preserve"]').getAttribute('aria-checked'), 'true');
 await page.locator('[data-action="install-start"]').click();
 await page.locator('[data-action="install-reset"]').waitFor({ timeout: 9000 });
 assert.match(await page.locator('.install-progress__value').innerText(), /100%/);
 assert.equal(await page.locator('.install-step.is-done').count(), 4);
-assert.match(await page.locator('.installer-status').innerText(), /Installed/);
+assert.match(await page.locator('.installer-status').innerText(), /已安装/);
 await page.locator('[data-action="install-reset"]').click();
 assert.match(await page.locator('.install-progress__value').innerText(), /0%/);
-ok('Installer: option selection, animated progress to 100%, four completed steps and reset');
+ok('安装器：选项、0–100% 进度、四步完成与重置');
 
 // App icons / LRU
 await go('apps');
-assert.equal(await page.locator('.page-title').innerText(), 'App Icons');
+assert.equal(await page.locator('.page-title').innerText(), '应用图标');
 await page.waitForFunction(() => document.querySelectorAll('#appList img[data-loaded="1"]').length >= 8, null, { timeout: 6000 });
 await page.waitForTimeout(150);
 const stat = async k => Number(await page.locator('[data-cache-stat="' + k + '"]').innerText());
@@ -211,12 +221,12 @@ await page.locator('[data-action="cache-stress"]').click();
 await page.waitForFunction(() => document.querySelectorAll('#appList img[data-loaded="1"]').length >= 30, null, { timeout: 8000 });
 await page.waitForTimeout(150);
 assert.ok(await stat('evictions') > 0);
-assert.match(await page.locator('#appsSub').innerText(), /12 \/ 12 stored/);
+assert.match(await page.locator('#appsSub').innerText(), /12 \/ 12 已存储/);
 await page.locator('[data-action="cache-clear"]').click();
 await page.waitForFunction(() => window.Miuix.iconCache.stats.loads === 8, null, { timeout: 6000 });
 assert.equal(await stat('loads'), 8);
 assert.equal(await stat('hits'), 0);
-ok('App Icons: real async cache loads, hits, LRU eviction at 12 entries and clear');
+ok('应用图标：真实异步缓存加载、命中、12 项淘汰与清空');
 
 // About dialogs
 await go('about');
@@ -230,13 +240,13 @@ assert.match(await page.locator('.dialog').innerText(), /AndroidLiquidGlass/);
 await page.keyboard.press('Escape');
 await page.locator('[data-dialog="license"]').click();
 await page.locator('.dialog').waitFor();
-assert.match(await page.locator('.dialog').innerText(), /MIT License/);
+assert.match(await page.locator('.dialog').innerText(), /MIT 许可证/);
 await page.locator('.dialog [data-action="close-overlay"]').click();
 await page.locator('[data-dialog="thirdparty"]').click();
 await page.locator('.dialog').waitFor();
 assert.match(await page.locator('.dialog').innerText(), /Apache-2.0/);
 await page.keyboard.press('Escape');
-ok('About pastel hero, four rows, references dialog, license and third-party notices');
+ok('关于页粉彩头部、四个入口、设计参考 / 许可证 / 第三方对话框');
 
 // Reset demo data
 await go('settings');
@@ -251,7 +261,7 @@ assert.equal(await page.locator('#homeSearch').inputValue(), '');
 await page.locator('[data-action="open-sheet"]').first().click();
 await page.locator('.sheet').waitFor();
 await page.keyboard.press('Escape');
-ok('Reset Demo Data restores theme, switches and search state');
+ok('重置演示数据恢复主题、开关与搜索状态');
 
 // mobile sweep
 await context.close();
@@ -268,10 +278,10 @@ for (const route of ['home','oobe','installer','apps','settings','theme','about'
   if (route === 'home') {
     const b = await mp.locator('.demo-switches .m-switch').first().boundingBox();
     assert.ok(Math.abs(b.width - 49) < 0.7 && Math.abs(b.height - 28) < 0.7);
-    assert.equal(await mp.locator('.page-title').innerText(), 'Home');
+    assert.equal(await mp.locator('.page-title').innerText(), '首页');
   }
 }
-ok('mobile 390px: all 7 routes fit, nav visibility matches the Miuix flow, switches stay 49×28');
+ok('移动端 390px：7 条路由无溢出、导航显隐正确、开关保持 49×28');
 await mobile.close(); await browser.close();
 assert.deepEqual(errors, [], 'browser errors: ' + errors.join(' | '));
 console.log('\nALL ' + passed + ' CHECKS PASSED');

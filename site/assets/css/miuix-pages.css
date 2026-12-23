@@ -236,3 +236,50 @@ html[data-theme="dark"] .oobe-page--pastel .back-link:hover, html[data-theme="da
 .row--wrap { flex-wrap: wrap; }
 .row--between { justify-content: space-between; }
 .stack { display: flex; flex-direction: column; gap: 14px; }
+
+
+/* ---------- OOBE opening splash (Miuix pastel + flowing light) ---------- */
+.intro-splash { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: 100svh; padding: 24px; overflow: hidden; background: var(--pastel); color: var(--about-text); animation: pageIn .24s var(--ease-out) both; }
+.intro-splash__aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.intro-splash__stream { position: absolute; top: -28%; left: -55%; display: block; width: 58%; height: 156%; opacity: 0; transform: rotate(18deg); background: linear-gradient(100deg, transparent 16%, rgba(255,255,255,.12) 28%, rgba(255,255,255,.68) 44%, rgba(113,167,255,.46) 53%, rgba(52,130,255,.12) 64%, transparent 82%); filter: blur(10px); animation: introSweep 2.75s cubic-bezier(.32,.05,.25,1) .12s both; }
+.intro-splash__orb { position: absolute; display: block; border-radius: 50%; filter: blur(5px); }
+.intro-splash__orb--one { width: min(510px, 115vw); height: min(510px, 115vw); left: 50%; top: 48%; background: radial-gradient(circle, rgba(52,130,255,.24) 0%, rgba(52,130,255,.08) 41%, transparent 68%); animation: introBreathe 3.2s ease-in-out infinite alternate; }
+.intro-splash__orb--two { width: min(290px, 68vw); height: min(290px, 68vw); right: -13%; top: 8%; background: radial-gradient(circle, rgba(255,186,215,.42), transparent 68%); animation: introDrift 4.2s ease-in-out both; }
+.intro-splash__orb--three { width: min(260px, 62vw); height: min(260px, 62vw); left: -11%; bottom: 7%; background: radial-gradient(circle, rgba(153,175,255,.4), transparent 68%); animation: introDrift 4.2s ease-in-out both reverse; }
+.intro-splash__skip { position: absolute; z-index: 3; top: max(21px, env(safe-area-inset-top)); right: 21px; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.28); color: var(--about-version); font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.25; cursor: pointer; transition: background .18s ease, transform .18s var(--ease-spring); }
+.intro-splash__skip:hover { background: rgba(255,255,255,.46); }
+.intro-splash__skip:active { transform: scale(.95); }
+html[data-theme="dark"] .intro-splash__skip { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] .intro-splash__skip:hover { background: rgba(255,255,255,.15); }
+.intro-splash__center { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; transform: translateY(-2.5vh); }
+.intro-logo-wrap { position: relative; display: grid; place-items: center; width: 118px; height: 118px; margin-bottom: 29px; }
+.intro-logo-wrap .about-app-icon { width: 118px; height: 118px; margin: 0; border-radius: 33px; animation: introLogoIn 1.06s cubic-bezier(.22,1,.36,1) both; box-shadow: 0 22px 52px rgba(64,91,172,.2), 0 0 0 1px rgba(255,255,255,.6); }
+html[data-theme="dark"] .intro-logo-wrap .about-app-icon { box-shadow: 0 22px 52px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.14); }
+.intro-ring { position: absolute; inset: 0; border-radius: 34px; border: 1.6px solid rgba(52,130,255,.46); opacity: 0; pointer-events: none; animation: introRing 2.75s cubic-bezier(.22,.8,.28,1) .26s both; }
+.intro-ring--2 { animation-delay: .68s; }
+.intro-ring--3 { animation-delay: 1.10s; }
+html[data-theme="dark"] .intro-ring { border-color: rgba(125,174,255,.5); }
+.intro-title { margin: 0; color: var(--about-title); font-family: var(--font-display); font-size: clamp(39px, 6.8vw, 52px); font-weight: 590; letter-spacing: -.035em; line-height: 1.09; animation: introTitleIn .84s var(--ease-out) .31s both; }
+.intro-tagline { margin: 10px 0 0; color: var(--about-version); font-size: 17px; font-weight: 450; letter-spacing: .025em; line-height: 1.5; animation: introTitleIn .84s var(--ease-out) .47s both; }
+.intro-status { margin: 44px 0 0; color: var(--about-foot); font-size: 14px; line-height: 1.4; animation: introTitleIn .76s ease .68s both; }
+.intro-progress { position: absolute; left: 50%; bottom: 83px; display: block; width: 116px; height: 4px; overflow: hidden; transform: translateX(-50%); border-radius: 99px; background: rgba(90,104,165,.15); }
+html[data-theme="dark"] .intro-progress { background: rgba(255,255,255,.13); }
+.intro-progress i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--primary); animation: introProgress 2.78s cubic-bezier(.28,.65,.32,1) .05s both; }
+.intro-foot { position: absolute; bottom: 35px; left: 0; right: 0; margin: 0; padding: 0 20px; color: var(--about-foot); text-align: center; font-size: 11.5px; letter-spacing: .06em; line-height: 1.5; }
+@keyframes introSweep { 0% { transform: translateX(0) rotate(18deg); opacity: 0; } 14% { opacity: .9; } 68% { opacity: .72; } 100% { transform: translateX(290vw) rotate(18deg); opacity: 0; } }
+@keyframes introBreathe { from { transform: translate(-50%,-50%) scale(.92); opacity: .55; } to { transform: translate(-50%,-50%) scale(1.08); opacity: .82; } }
+@keyframes introDrift { from { transform: translate3d(0,10px,0) scale(.95); opacity: .22; } 50% { opacity: .7; } to { transform: translate3d(14px,-14px,0) scale(1.08); opacity: .42; } }
+@keyframes introRing { 0% { transform: scale(.82); opacity: .55; } 72% { opacity: .18; } 100% { transform: scale(2.15); opacity: 0; } }
+@keyframes introLogoIn { 0% { transform: scale(.7) rotate(-7deg); opacity: 0; filter: blur(8px); } 58% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; filter: blur(0); } }
+@keyframes introTitleIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes introProgress { 0% { width: 0; } 18% { width: 22%; } 62% { width: 64%; } 100% { width: 100%; } }
+@media (max-width: 520px) {
+  .intro-logo-wrap, .intro-logo-wrap .about-app-icon { width: 104px; height: 104px; }
+  .intro-logo-wrap .about-app-icon { border-radius: 29px; }
+  .intro-ring { border-radius: 30px; }
+  .intro-splash__center { transform: translateY(-3vh); }
+  .intro-tagline { font-size: 16px; }
+  .intro-status { margin-top: 38px; }
+  .intro-progress { bottom: 76px; }
+  .intro-foot { bottom: 32px; font-size: 11px; }
+}

@@ -8,26 +8,26 @@
     scrollHaptic: true, haptics: true, reduceMotion: false,
     settings: { showFps: false, showTitles: true, titleStyle: 'large', showNav: true, navBadge: true, floatingNav: true, navStyle: 'glass' },
     home: { search: '', sw1: false, sw2: true, checks: { c1: false, c2: true, c3: 'mixed' }, slider: 60 },
-    oobe: { step: 0, accepted: false, haptics: true, reminders: true, completed: false },
+    oobe: { step: 0, accepted: false, haptics: true, reminders: true, completed: false, intro: true },
     installer: { status: 'idle', progress: 0, option: 'recommended' },
     ui: { dialog: null, sheet: null, appsBatch: false }
   };
   var NAV_ITEMS = [
-    { id: 'home', label: 'Home', icon: 'home' },
-    { id: 'oobe', label: 'OOBE', icon: 'sparkles', dot: true },
-    { id: 'installer', label: 'Installer', icon: 'box' },
-    { id: 'apps', label: 'Apps', icon: 'apps' },
-    { id: 'settings', label: 'Settings', icon: 'settings' }
+    { id: 'home', label: '首页', icon: 'home' },
+    { id: 'oobe', label: '引导', icon: 'sparkles', dot: true },
+    { id: 'installer', label: '安装器', icon: 'box' },
+    { id: 'apps', label: '应用', icon: 'apps' },
+    { id: 'settings', label: '设置', icon: 'settings' }
   ];
   var NAV_ROUTES = ['home', 'installer', 'apps', 'settings'];
-  var TITLES = { home: 'Home', oobe: 'OOBE', installer: 'Installer', apps: 'App Icons', settings: 'Settings', theme: 'Theme Settings', about: 'About' };
+  var TITLES = { home: '首页', oobe: '首次启动引导', installer: '安装器', apps: '应用图标', settings: '设置', theme: '主题设置', about: '关于' };
   var REFERENCES = [
-    { name: 'Miuix', owner: 'compose-miuix-ui', role: 'Color tokens, switch geometry, grouped cards and floating tab bar', url: 'https://github.com/compose-miuix-ui/miuix' },
-    { name: 'AndroidX · Jetpack Compose', owner: 'androidx / Google', role: 'Declarative UI, state-driven views and semantic controls', url: 'https://github.com/androidx/androidx' },
-    { name: 'AndroidLiquidGlass', owner: 'Kyant0', role: 'Glass lens vocabulary and damped motion inspiration', url: 'https://github.com/Kyant0/AndroidLiquidGlass' },
-    { name: 'HyperCeiler', owner: 'ReChronoRain', role: 'OOBE step flow, local privacy notice and vector icon language', url: 'https://github.com/ReChronoRain/HyperCeiler' },
-    { name: 'InstallerX-Revived', owner: 'wxxsfxyzm', role: 'About hero hierarchy, version card and install flow structure', url: 'https://github.com/wxxsfxyzm/InstallerX-Revived' },
-    { name: 'KernelSU', owner: 'tiann', role: 'Async app-icon LRU cache with bounded capacity', url: 'https://github.com/tiann/KernelSU' }
+    { name: 'Miuix', owner: 'compose-miuix-ui', role: '色板、开关几何、分组卡片与悬浮底部导航', url: 'https://github.com/compose-miuix-ui/miuix' },
+    { name: 'AndroidX · Jetpack Compose', owner: 'androidx / Google', role: '声明式界面、状态驱动视图与语义化控件', url: 'https://github.com/androidx/androidx' },
+    { name: 'AndroidLiquidGlass', owner: 'Kyant0', role: '玻璃透镜语汇与阻尼动效灵感（本阶段未采用）', url: 'https://github.com/Kyant0/AndroidLiquidGlass' },
+    { name: 'HyperCeiler', owner: 'ReChronoRain', role: 'OOBE 步骤流程、本地隐私说明与矢量图标语言', url: 'https://github.com/ReChronoRain/HyperCeiler' },
+    { name: 'InstallerX-Revived', owner: 'wxxsfxyzm', role: '关于页层级、版本信息与安装流程结构', url: 'https://github.com/wxxsfxyzm/InstallerX-Revived' },
+    { name: 'KernelSU', owner: 'tiann', role: '有界容量的应用图标异步 LRU 缓存', url: 'https://github.com/tiann/KernelSU' }
   ];
 
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
@@ -104,25 +104,25 @@
   AsyncIconCache.prototype.clear = function () { this.entries.clear(); this.inflight.clear(); this.stats = { hits: 0, misses: 0, loads: 0, evictions: 0, dedupes: 0 }; };
   AsyncIconCache.prototype.keys = function () { return Array.from(this.entries.keys()); };
   var APPS = [
-    { id: 'aurora-notes', name: 'Aurora Notes', meta: 'Notes · 18.4 MB', glyph: 'edit', color: '#5D91FF', color2: '#7674FF', version: '1.2.0' },
-    { id: 'glass-weather', name: 'Miuix Weather', meta: 'Weather · 32.1 MB', glyph: 'cloud', color: '#3C98FF', color2: '#55C8F5', version: '3.4.2' },
-    { id: 'lumen-music', name: 'Lumen Music', meta: 'Music · 46.8 MB', glyph: 'play', color: '#F36B8B', color2: '#FF9A78', version: '2.8.0' },
-    { id: 'miuix-files', name: 'Miuix Files', meta: 'Files · 22.6 MB', glyph: 'folder', color: '#FFB348', color2: '#FF8C56', version: '1.7.4' },
-    { id: 'pulse-health', name: 'Pulse Health', meta: 'Health · 28.3 MB', glyph: 'zap', color: '#F1677F', color2: '#FFA2B4', version: '4.0.1' },
-    { id: 'focus-space', name: 'Focus Space', meta: 'Productivity · 17.9 MB', glyph: 'clock', color: '#4E83FF', color2: '#7B78FF', version: '1.9.2' },
-    { id: 'prism-camera', name: 'Prism Camera', meta: 'Camera · 52.0 MB', glyph: 'images', color: '#303B69', color2: '#796CFF', version: '5.1.0' },
-    { id: 'orbit-browser', name: 'Orbit Browser', meta: 'Browser · 66.2 MB', glyph: 'globe', color: '#288FD8', color2: '#5874FF', version: '8.3.5' },
-    { id: 'calm-clock', name: 'Calm Clock', meta: 'Clock · 12.7 MB', glyph: 'clock', color: '#3B4356', color2: '#808DA8', version: '2.2.3' },
-    { id: 'pocket-ledger', name: 'Pocket Ledger', meta: 'Finance · 14.5 MB', glyph: 'database', color: '#2B9D8E', color2: '#78C888', version: '1.5.6' },
-    { id: 'halo-chat', name: 'Halo Chat', meta: 'Social · 38.9 MB', glyph: 'user', color: '#686BFF', color2: '#B780F3', version: '6.0.0' },
-    { id: 'terminal-lite', name: 'Terminal Lite', meta: 'Tools · 8.2 MB', glyph: 'box', color: '#374257', color2: '#64718D', version: '0.9.8' }
+    { id: 'aurora-notes', name: '极光笔记', meta: '笔记 · 18.4 MB', glyph: 'edit', color: '#5D91FF', color2: '#7674FF', version: '1.2.0' },
+    { id: 'glass-weather', name: 'Miuix 天气', meta: '天气 · 32.1 MB', glyph: 'cloud', color: '#3C98FF', color2: '#55C8F5', version: '3.4.2' },
+    { id: 'lumen-music', name: '流光音乐', meta: '音乐 · 46.8 MB', glyph: 'play', color: '#F36B8B', color2: '#FF9A78', version: '2.8.0' },
+    { id: 'miuix-files', name: 'Miuix 文件', meta: '文件 · 22.6 MB', glyph: 'folder', color: '#FFB348', color2: '#FF8C56', version: '1.7.4' },
+    { id: 'pulse-health', name: '脉搏健康', meta: '健康 · 28.3 MB', glyph: 'zap', color: '#F1677F', color2: '#FFA2B4', version: '4.0.1' },
+    { id: 'focus-space', name: '专注空间', meta: '效率 · 17.9 MB', glyph: 'clock', color: '#4E83FF', color2: '#7B78FF', version: '1.9.2' },
+    { id: 'prism-camera', name: '棱镜相机', meta: '相机 · 52.0 MB', glyph: 'images', color: '#303B69', color2: '#796CFF', version: '5.1.0' },
+    { id: 'orbit-browser', name: '轨道浏览器', meta: '浏览器 · 66.2 MB', glyph: 'globe', color: '#288FD8', color2: '#5874FF', version: '8.3.5' },
+    { id: 'calm-clock', name: '静谧时钟', meta: '时钟 · 12.7 MB', glyph: 'clock', color: '#3B4356', color2: '#808DA8', version: '2.2.3' },
+    { id: 'pocket-ledger', name: '口袋账本', meta: '财务 · 14.5 MB', glyph: 'database', color: '#2B9D8E', color2: '#78C888', version: '1.5.6' },
+    { id: 'halo-chat', name: '光环聊天', meta: '社交 · 38.9 MB', glyph: 'user', color: '#686BFF', color2: '#B780F3', version: '6.0.0' },
+    { id: 'terminal-lite', name: '轻量终端', meta: '工具 · 8.2 MB', glyph: 'box', color: '#374257', color2: '#64718D', version: '0.9.8' }
   ];
-  var EXTRA_NAMES = ['Spectrum Notes', 'Wave Mail', 'Atlas Maps', 'Studio Draw', 'Pixel Gallery', 'Quiet Reader', 'Nimbus Drive', 'Pulse Music', 'Nebula Tasks', 'Orbit Reader'];
+  var EXTRA_NAMES = ['光谱笔记', '波光邮件', '地图图鉴', '画室', '像素相册', '静读', '云盘', '脉冲音乐', '星云待办', '轨道阅读'];
   var EXTRA_GLYPHS = ['edit', 'bookmark', 'globe', 'images', 'folder', 'bookmark', 'cloud', 'play', 'check', 'bookmark'];
   var EXTRA_COLORS = [['#8A6CFF', '#E786FF'], ['#3C83FF', '#49CCFF'], ['#28A58E', '#8ACF7D'], ['#FF814A', '#FFC06A'], ['#B45EFF', '#5E8AFF'], ['#A17C55', '#E5BE87'], ['#3C98FF', '#6DC6FF'], ['#E85D80', '#FF9D78']];
   for (var ai = 0; ai < 18; ai++) {
     var pair = EXTRA_COLORS[ai % EXTRA_COLORS.length];
-    APPS.push({ id: 'extra-' + ai, name: EXTRA_NAMES[ai % EXTRA_NAMES.length] + ' ' + (Math.floor(ai / EXTRA_NAMES.length) + 2), meta: 'Demo app · ' + (9 + ai) + ' MB', glyph: EXTRA_GLYPHS[ai % EXTRA_GLYPHS.length], color: pair[0], color2: pair[1], version: '1.' + ai + '.0' });
+    APPS.push({ id: 'extra-' + ai, name: EXTRA_NAMES[ai % EXTRA_NAMES.length] + ' ' + (Math.floor(ai / EXTRA_NAMES.length) + 2), meta: '示例应用 · ' + (9 + ai) + ' MB', glyph: EXTRA_GLYPHS[ai % EXTRA_GLYPHS.length], color: pair[0], color2: pair[1], version: '1.' + ai + '.0' });
   }
   var iconCache = new AsyncIconCache(12);
   function appIconUrl(app) {
@@ -137,7 +137,7 @@
   function updateAppsStats() {
     var c = iconCache, s = c.stats;
     Array.prototype.forEach.call(document.querySelectorAll('[data-cache-stat]'), function (el) { var k = el.dataset.cacheStat; if (k in s) el.textContent = String(s[k]); });
-    var sub = document.getElementById('appsSub'); if (sub) sub.textContent = 'Async LRU cache · ' + c.entries.size + ' / ' + c.capacity + ' stored';
+    var sub = document.getElementById('appsSub'); if (sub) sub.textContent = '异步 LRU 缓存 · ' + c.entries.size + ' / ' + c.capacity + ' 已存储';
   }
   function hydrateAppIcons() {
     var imgs = Array.prototype.slice.call(document.querySelectorAll('img[data-app-icon]')); if (!imgs.length) return;
@@ -153,7 +153,7 @@
     var on = force === undefined ? !!getPath(path) : !!force;
     return '<button type="button" class="m-switch" role="switch" aria-checked="' + on + '" aria-label="' + esc(label) + '"' + (disabled ? ' disabled' : '') + ' data-action="toggle-path" data-path="' + path + '"></button>';
   }
-  function followSwitch() { return '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.followSystem + '" aria-label="Follow System" data-action="toggle-follow"></button>'; }
+  function followSwitch() { return '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.followSystem + '" aria-label="跟随系统" data-action="toggle-follow"></button>'; }
   function chevron(name, cls) { return icon(name, cls); }
   function rowChevron() { return icon('chevronRight', 'list-row__chevron'); }
   function valueArrows(text) { return '<span class="row-value-arrows">' + esc(text) + '<span class="row-chevrons">' + icon('chevronUp') + icon('chevronDown') + '</span></span>'; }
@@ -165,7 +165,7 @@
       var box = '<span class="theme-preview-card__box' + (darkBox ? ' theme-preview-card__box--dark' : '') + '"><i class="bar bar--long"></i><i class="bar bar--short"></i></span>';
       return '<button type="button" class="theme-preview-card' + (active ? ' is-active' : '') + '" data-action="set-theme" data-value="' + mode + '" aria-pressed="' + active + '"><span class="theme-preview-card__art">' + box + box + '</span><span class="theme-preview-card__caption">' + label + '</span></button>';
     }
-    return '<div class="theme-cards" role="group" aria-label="Theme mode">' + card('light', 'Light Mode', false) + card('dark', 'Dark Mode', true) + '</div>';
+    return '<div class="theme-cards" role="group" aria-label="外观模式">' + card('light', '浅色模式', false) + card('dark', '深色模式', true) + '</div>';
   }
   function demoCheck(key, label, disabled, force) {
     var v = force === undefined ? state.home.checks[key] : force;
@@ -177,44 +177,44 @@
   /* ---------- Home ---------- */
   function viewHome() {
     var fps = state.settings.showFps ? '<span class="fps-pill" id="fpsPill">60 FPS</span>' : '';
-    var head = '<header class="page-head"><div class="page-head__copy"><h1 class="page-title">Home</h1></div><div class="page-actions">' + fps + '<a class="icon-btn" href="#/theme" aria-label="Theme Settings">' + icon('tune') + '</a><button type="button" class="icon-btn" data-action="open-sheet" data-sheet="home" aria-label="Explore more">' + icon('more') + '</button></div></header>';
+    var head = '<header class="page-head"><div class="page-head__copy"><h1 class="page-title">首页</h1></div><div class="page-actions">' + fps + '<a class="icon-btn" href="#/theme" aria-label="主题设置">' + icon('tune') + '</a><button type="button" class="icon-btn" data-action="open-sheet" data-sheet="home" aria-label="探索更多">' + icon('more') + '</button></div></header>';
     var html = '<section class="page page--home">' + head;
-    html += '<div class="home-search"><p class="section-label" style="margin-left:21px">SearchBar</p><label class="searchbar">' + icon('search') + '<input id="homeSearch" type="search" placeholder="Search" aria-label="Search components" autocomplete="off" value="' + esc(state.home.search || '') + '"></label></div>';
-    html += '<div class="card empty-card" id="homeNoResults" hidden>No matching components. Try “switch”, “button” or “slider”.</div>';
+    html += '<div class="home-search"><p class="section-label" style="margin-left:21px">搜索栏</p><label class="searchbar">' + icon('search') + '<input id="homeSearch" type="search" placeholder="搜索" aria-label="搜索组件" autocomplete="off" value="' + esc(state.home.search || '') + '"></label></div>';
+    html += '<div class="card empty-card" id="homeNoResults" hidden>没有匹配的组件。可以试试“开关”“按钮”或“滑块”。</div>';
     html += '<div id="homeBlocks">';
     html += '<section class="home-block" data-search="basic component list title summary start end 基础 组件 列表">' +
-      '<p class="section-label">Basic Component</p><div class="card basic-list">' +
-      '<button type="button" class="list-row" data-action="toast" data-message="Basic Component pressed"><span class="list-row__start">Start</span><span class="list-row__main"><span class="list-row__title">Title</span><span class="list-row__summary">Summary</span></span><span class="list-row__end">End1</span><span class="list-row__end">End2</span></button>' +
-      '<div class="list-row is-disabled" aria-disabled="true"><span class="list-row__start">Start</span><span class="list-row__main"><span class="list-row__title">Title</span><span class="list-row__summary">Summary</span></span><span class="list-row__end">End1</span><span class="list-row__end">End2</span></div>' +
+      '<p class="section-label">基础组件</p><div class="card basic-list">' +
+      '<button type="button" class="list-row" data-action="toast" data-message="已点击基础组件"><span class="list-row__start">起始</span><span class="list-row__main"><span class="list-row__title">标题</span><span class="list-row__summary">摘要</span></span><span class="list-row__end">结束1</span><span class="list-row__end">结束2</span></button>' +
+      '<div class="list-row is-disabled" aria-disabled="true"><span class="list-row__start">起始</span><span class="list-row__main"><span class="list-row__title">标题</span><span class="list-row__summary">摘要</span></span><span class="list-row__end">结束1</span><span class="list-row__end">结束2</span></div>' +
       '</div></section>';
     html += '<section class="home-block" data-search="switch toggle 开关">' +
-      '<p class="section-label">Switch</p><div class="card demo-switches">' +
-      '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.home.sw1 + '" aria-label="Switch demo one" data-action="toggle-path" data-path="home.sw1"></button>' +
-      '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.home.sw2 + '" aria-label="Switch demo two" data-action="toggle-path" data-path="home.sw2"></button>' +
-      '<button type="button" class="m-switch" role="switch" aria-checked="false" aria-label="Disabled off switch" disabled></button>' +
-      '<button type="button" class="m-switch" role="switch" aria-checked="true" aria-label="Disabled on switch" disabled></button>' +
+      '<p class="section-label">开关</p><div class="card demo-switches">' +
+      '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.home.sw1 + '" aria-label="开关示例一" data-action="toggle-path" data-path="home.sw1"></button>' +
+      '<button type="button" class="m-switch" role="switch" aria-checked="' + !!state.home.sw2 + '" aria-label="开关示例二" data-action="toggle-path" data-path="home.sw2"></button>' +
+      '<button type="button" class="m-switch" role="switch" aria-checked="false" aria-label="已禁用的关闭开关" disabled></button>' +
+      '<button type="button" class="m-switch" role="switch" aria-checked="true" aria-label="已禁用的开启开关" disabled></button>' +
       '</div></section>';
     html += '<section class="home-block" data-search="checkbox check 复选 勾选">' +
-      '<p class="section-label">Checkbox</p><div class="card demo-checks">' +
-      demoCheck('c1', 'Checkbox demo one') + demoCheck('c2', 'Checkbox demo two') + demoCheck('c3', 'Checkbox demo three') +
-      demoCheck('x1', 'Disabled unchecked checkbox', true, false) + demoCheck('x2', 'Disabled checked checkbox', true, true) + demoCheck('x3', 'Disabled mixed checkbox', true, 'mixed') +
+      '<p class="section-label">复选框</p><div class="card demo-checks">' +
+      demoCheck('c1', '复选框示例一') + demoCheck('c2', '复选框示例二') + demoCheck('c3', '复选框示例三') +
+      demoCheck('x1', '已禁用的未选中复选框', true, false) + demoCheck('x2', '已禁用的已选中复选框', true, true) + demoCheck('x3', '已禁用的半选复选框', true, 'mixed') +
       '</div></section>';
     html += '<section class="home-block" data-search="button cancel submit disabled 按钮">' +
-      '<p class="section-label">Button</p><div class="button-grid home-button-grid">' +
-      '<button type="button" class="m-button m-button--secondary" data-action="toast" data-message="Cancel pressed">Cancel</button>' +
-      '<button type="button" class="m-button m-button--primary" data-action="toast" data-message="Submit pressed">Submit</button>' +
-      '<button type="button" class="m-button m-button--secondary" disabled>Disabled</button>' +
-      '<button type="button" class="m-button m-button--primary" disabled>Disabled</button>' +
+      '<p class="section-label">按钮</p><div class="button-grid home-button-grid">' +
+      '<button type="button" class="m-button m-button--secondary" data-action="toast" data-message="已点击取消">取消</button>' +
+      '<button type="button" class="m-button m-button--primary" data-action="toast" data-message="已点击提交">提交</button>' +
+      '<button type="button" class="m-button m-button--secondary" disabled>已禁用</button>' +
+      '<button type="button" class="m-button m-button--primary" disabled>已禁用</button>' +
       '</div></section>';
     html += '<section class="home-block" data-search="slider progress range 滑块 进度">' +
-      '<p class="section-label">Slider</p><div class="card card--pad slider-card"><div class="slider-card__top"><span class="slider-card__title">Volume</span></div>' +
-      '<div class="slider-row"><input class="m-range" type="range" min="0" max="100" step="1" value="' + Number(state.home.slider) + '" style="--fill:' + Number(state.home.slider) + '%" data-range="home.slider" aria-label="Volume"><output class="slider-row__value" data-range-output>' + Number(state.home.slider) + '%</output></div>' +
-      '<div class="progress-row"><div class="m-progress" style="flex:1"><div class="m-progress__bar" style="width:' + Number(state.home.slider) + '%" data-progress-bar></div></div><span>Progress</span></div>' +
+      '<p class="section-label">滑块</p><div class="card card--pad slider-card"><div class="slider-card__top"><span class="slider-card__title">音量</span></div>' +
+      '<div class="slider-row"><input class="m-range" type="range" min="0" max="100" step="1" value="' + Number(state.home.slider) + '" style="--fill:' + Number(state.home.slider) + '%" data-range="home.slider" aria-label="音量"><output class="slider-row__value" data-range-output>' + Number(state.home.slider) + '%</output></div>' +
+      '<div class="progress-row"><div class="m-progress" style="flex:1"><div class="m-progress__bar" style="width:' + Number(state.home.slider) + '%" data-progress-bar></div></div><span>进度</span></div>' +
       '</div></section>';
     html += '<section class="home-block" data-search="dialog sheet overlay 弹窗 面板">' +
-      '<p class="section-label">Dialog &amp; Sheet</p><div class="button-grid home-overlays">' +
-      '<button type="button" class="m-button m-button--tonal" data-action="open-dialog" data-dialog="demo">Show Dialog</button>' +
-      '<button type="button" class="m-button m-button--tonal" data-action="open-sheet" data-sheet="home">Show Sheet</button>' +
+      '<p class="section-label">对话框与底部面板</p><div class="button-grid home-overlays">' +
+      '<button type="button" class="m-button m-button--tonal" data-action="open-dialog" data-dialog="demo">显示对话框</button>' +
+      '<button type="button" class="m-button m-button--tonal" data-action="open-sheet" data-sheet="home">显示底部面板</button>' +
       '</div></section>';
     html += '</div></section>';
     return html;
@@ -223,35 +223,35 @@
   /* ---------- Settings ---------- */
   function viewSettings() {
     var s = state.settings;
-    var html = '<section class="page page--settings"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">Settings</h1><p class="page-sub">v0.1.0 (1)</p></div></header>';
-    html += '<div class="card settings-top"><div class="list-row"><span class="list-row__title">Show FPS Monitor</span>' + switchBtn('settings.showFps', 'Show FPS Monitor') + '</div><a class="list-row" href="#/theme"><span class="list-row__title">Theme Settings</span>' + rowChevron() + '</a></div>';
-    html += '<p class="section-label">Layout</p><div class="card">' +
-      '<div class="list-row"><span class="list-row__title">Show Page Titles</span>' + switchBtn('settings.showTitles', 'Show Page Titles') + '</div>' +
-      '<button type="button" class="list-row" data-action="cycle" data-path="settings.titleStyle" data-values="large|compact" data-labels="Large|Compact"><span class="list-row__title">Title Style</span>' + valueArrows(s.titleStyle === 'compact' ? 'Compact' : 'Large') + '</button>' +
-      '<div class="list-row"><span class="list-row__title">Show Navigation Bar</span>' + switchBtn('settings.showNav', 'Show Navigation Bar') + '</div>' +
-      '<div class="list-row"><span class="list-row__title">Show Navigation Badge</span>' + switchBtn('settings.navBadge', 'Show Navigation Badge') + '</div>' +
-      '<div class="list-row"><span class="list-row__title">Use Floating Navigation Bar</span>' + switchBtn('settings.floatingNav', 'Use Floating Navigation Bar') + '</div>' +
-      '<button type="button" class="list-row" data-action="cycle" data-path="settings.navStyle" data-values="glass|solid" data-labels="Glass|Solid"><span class="list-row__title">Navigation Bar Style</span>' + valueArrows(s.navStyle === 'solid' ? 'Solid' : 'Glass') + '</button>' +
+    var html = '<section class="page page--settings"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">设置</h1><p class="page-sub">v0.1.0 (1)</p></div></header>';
+    html += '<div class="card settings-top"><div class="list-row"><span class="list-row__title">显示 FPS 监视器</span>' + switchBtn('settings.showFps', '显示 FPS 监视器') + '</div><a class="list-row" href="#/theme"><span class="list-row__title">主题设置</span>' + rowChevron() + '</a></div>';
+    html += '<p class="section-label">布局</p><div class="card">' +
+      '<div class="list-row"><span class="list-row__title">显示页面标题</span>' + switchBtn('settings.showTitles', '显示页面标题') + '</div>' +
+      '<button type="button" class="list-row" data-action="cycle" data-path="settings.titleStyle" data-values="large|compact" data-labels="大号|紧凑"><span class="list-row__title">标题样式</span>' + valueArrows(s.titleStyle === 'compact' ? '紧凑' : '大号') + '</button>' +
+      '<div class="list-row"><span class="list-row__title">显示底部导航栏</span>' + switchBtn('settings.showNav', '显示底部导航栏') + '</div>' +
+      '<div class="list-row"><span class="list-row__title">显示导航角标</span>' + switchBtn('settings.navBadge', '显示导航角标') + '</div>' +
+      '<div class="list-row"><span class="list-row__title">启用悬浮导航栏</span>' + switchBtn('settings.floatingNav', '启用悬浮导航栏') + '</div>' +
+      '<button type="button" class="list-row" data-action="cycle" data-path="settings.navStyle" data-values="glass|solid" data-labels="玻璃|纯色"><span class="list-row__title">导航栏样式</span>' + valueArrows(s.navStyle === 'solid' ? '纯色' : '玻璃') + '</button>' +
       '</div>';
-    html += '<p class="section-label">More</p><div class="card">' +
-      '<a class="list-row" href="#/about"><span class="list-row__title">About MiuixDesign</span><span class="list-row__value">v0.1.0</span>' + rowChevron() + '</a>' +
-      '<button type="button" class="list-row" data-action="restart-oobe"><span class="list-row__title">Run OOBE Again</span><span class="list-row__value">Guide</span>' + rowChevron() + '</button>' +
-      '<button type="button" class="list-row" data-action="open-dialog" data-dialog="reset"><span class="list-row__title">Reset Demo Data</span>' + rowChevron() + '</button>' +
+    html += '<p class="section-label">更多</p><div class="card">' +
+      '<a class="list-row" href="#/about"><span class="list-row__title">关于 MiuixDesign</span><span class="list-row__value">v0.1.0</span>' + rowChevron() + '</a>' +
+      '<button type="button" class="list-row" data-action="restart-oobe"><span class="list-row__title">重新体验首次引导</span><span class="list-row__value">引导</span>' + rowChevron() + '</button>' +
+      '<button type="button" class="list-row" data-action="open-dialog" data-dialog="reset"><span class="list-row__title">重置演示数据</span>' + rowChevron() + '</button>' +
       '</div></section>';
     return html;
   }
 
   /* ---------- Theme Settings ---------- */
   function viewTheme() {
-    var html = '<section class="page page--sub page--theme"><header class="subpage-head"><a class="back-link" href="#/settings" aria-label="Back to Settings">' + icon('arrowLeft') + '</a><h1 class="page-title">Theme Settings</h1></header>';
+    var html = '<section class="page page--sub page--theme"><header class="subpage-head"><a class="back-link" href="#/settings" aria-label="返回设置">' + icon('arrowLeft') + '</a><h1 class="page-title">主题设置</h1></header>';
     html += themeCardsMarkup();
-    html += '<div class="card theme-follow"><div class="list-row"><span class="list-row__title">Follow System</span>' + followSwitch() + '</div></div>';
-    html += '<p class="section-label">Dynamic Color</p><div class="card"><div class="list-row"><span class="list-row__title">Monet Dynamic Color</span>' + switchBtn('dynamicColor', 'Monet Dynamic Color') + '</div></div>';
-    html += '<p class="section-label">Appearance &amp; Interaction</p><div class="card">' +
-      '<div class="list-row"><span class="list-row__title">Enable Squircle Shapes</span>' + switchBtn('squircle', 'Enable Squircle Shapes') + '</div>' +
-      '<div class="list-row"><span class="list-row__title">Enable Blur Effect</span>' + switchBtn('blur', 'Enable Blur Effect') + '</div>' +
-      '<div class="list-row"><span class="list-row__title">Enable Scroll End Haptic</span>' + switchBtn('scrollHaptic', 'Enable Scroll End Haptic') + '</div>' +
-      '<div class="list-row"><span class="list-row__title">Enable Reduced Motion</span>' + switchBtn('reduceMotion', 'Enable Reduced Motion') + '</div>' +
+    html += '<div class="card theme-follow"><div class="list-row"><span class="list-row__title">跟随系统</span>' + followSwitch() + '</div></div>';
+    html += '<p class="section-label">动态色彩</p><div class="card"><div class="list-row"><span class="list-row__title">莫奈动态取色</span>' + switchBtn('dynamicColor', '莫奈动态取色') + '</div></div>';
+    html += '<p class="section-label">外观与交互</p><div class="card">' +
+      '<div class="list-row"><span class="list-row__title">启用超椭圆圆角</span>' + switchBtn('squircle', '启用超椭圆圆角') + '</div>' +
+      '<div class="list-row"><span class="list-row__title">启用模糊效果</span>' + switchBtn('blur', '启用模糊效果') + '</div>' +
+      '<div class="list-row"><span class="list-row__title">启用滚动结束触感</span>' + switchBtn('scrollHaptic', '启用滚动结束触感') + '</div>' +
+      '<div class="list-row"><span class="list-row__title">启用减弱动效</span>' + switchBtn('reduceMotion', '启用减弱动效') + '</div>' +
       '</div></section>';
     return html;
   }
@@ -260,49 +260,60 @@
   function viewAbout() {
     function end(value) { return '<span class="about-row__end">' + esc(value) + icon('chevronRight') + '</span>'; }
     return '<section class="about-page"><div class="about-shell">' +
-      '<a class="back-link" href="#/settings" aria-label="Back to Settings">' + icon('arrowLeft') + '</a>' +
+      '<a class="back-link" href="#/settings" aria-label="返回设置">' + icon('arrowLeft') + '</a>' +
       '<div class="about-hero">' + brandAppIcon() + '<h1 class="about-title">MiuixDesign</h1><p class="about-version">v0.1.0 (1)</p></div>' +
       '<div class="about-cards">' +
-      '<div class="about-card"><a class="about-row" href="' + REPO_URL + '" target="_blank" rel="noopener"><span>View Source</span>' + end('GitHub') + '</a><button type="button" class="about-row" data-action="open-dialog" data-dialog="references"><span>Design References</span>' + end('6 repos') + '</button></div>' +
-      '<div class="about-card"><button type="button" class="about-row" data-action="open-dialog" data-dialog="license"><span>License</span>' + end('MIT') + '</button><button type="button" class="about-row" data-action="open-dialog" data-dialog="thirdparty"><span>Third Party Licenses</span><span class="about-row__end">' + icon('chevronRight') + '</span></button></div>' +
+      '<div class="about-card"><a class="about-row" href="' + REPO_URL + '" target="_blank" rel="noopener"><span>查看源码</span>' + end('GitHub') + '</a><button type="button" class="about-row" data-action="open-dialog" data-dialog="references"><span>设计参考</span>' + end('6 个项目') + '</button></div>' +
+      '<div class="about-card"><button type="button" class="about-row" data-action="open-dialog" data-dialog="license"><span>许可证</span>' + end('MIT') + '</button><button type="button" class="about-row" data-action="open-dialog" data-dialog="thirdparty"><span>第三方许可</span><span class="about-row__end">' + icon('chevronRight') + '</span></button></div>' +
       '</div>' +
-      '<p class="about-foot">HTML UI Showcase · Vanilla HTML, CSS &amp; JavaScript</p>' +
+      '<p class="about-foot">界面展示 · 原生 HTML、CSS 与 JavaScript</p>' +
       '</div></section>';
   }
 
   /* ---------- OOBE ---------- */
   function oobeHeader(step, pastel) {
-    var left = step === 0 ? '<span></span>' : '<button type="button" class="back-link" data-action="oobe-prev" aria-label="Previous step">' + icon('arrowLeft') + '</button>';
-    return '<header class="oobe-top">' + left + '<div class="oobe-top__right"><span class="oobe-progress-label">' + (step + 1) + ' / 5</span><button type="button" class="icon-btn" data-action="oobe-exit" aria-label="Exit OOBE and return Home">' + icon('x') + '</button></div></header>';
+    var left = step === 0 ? '<span></span>' : '<button type="button" class="back-link" data-action="oobe-prev" aria-label="上一步">' + icon('arrowLeft') + '</button>';
+    return '<header class="oobe-top">' + left + '<div class="oobe-top__right"><span class="oobe-progress-label">' + (step + 1) + ' / 5</span><button type="button" class="icon-btn" data-action="oobe-exit" aria-label="退出引导并返回首页">' + icon('x') + '</button></div></header>';
+  }
+  function viewOOBEIntro() {
+    return '<section class="intro-splash" role="status" aria-live="polite" aria-label="MiuixDesign 首次启动开屏动画">' +
+      '<div class="intro-splash__aurora" aria-hidden="true"><span class="intro-splash__stream"></span><i class="intro-splash__orb intro-splash__orb--one"></i><i class="intro-splash__orb intro-splash__orb--two"></i><i class="intro-splash__orb intro-splash__orb--three"></i></div>' +
+      '<button type="button" class="intro-splash__skip" data-action="oobe-intro-skip">跳过动画</button>' +
+      '<div class="intro-splash__center"><div class="intro-logo-wrap"><span class="intro-ring intro-ring--1" aria-hidden="true"></span><span class="intro-ring intro-ring--2" aria-hidden="true"></span><span class="intro-ring intro-ring--3" aria-hidden="true"></span>' + brandAppIcon() + '</div>' +
+      '<h1 class="intro-title">MiuixDesign</h1><p class="intro-tagline">让第一次相遇，也有光。</p>' +
+      '<p class="intro-status">正在准备你的首次体验…</p></div>' +
+      '<div class="intro-progress" aria-hidden="true"><i></i></div>' +
+      '<p class="intro-foot">MiuixDesign · 首次启动引导</p></section>';
   }
   function viewOOBE() {
+    if (state.oobe.intro) return viewOOBEIntro();
     var o = state.oobe, step = Math.max(0, Math.min(4, Number(o.step) || 0));
     var pastel = step === 0 || step === 4;
     var content = '';
     if (step === 0) {
-      content = '<div class="oobe-cover">' + brandAppIcon() + '<h1 class="about-title">MiuixDesign</h1><p class="about-version">v0.1.0 (1)</p><p class="oobe-cover__lead">A Miuix-first HTML showcase. Pick a mode, meet the components, and explore every interface in a few calm steps.</p>' +
-        '<div class="about-card"><div class="about-row"><span>Built on Miuix design language</span><span class="about-row__end">Miuix</span></div><div class="about-row"><span>Components, OOBE and all screens</span><span class="about-row__end">7 screens</span></div><div class="about-row"><span>Local demo data only</span><span class="about-row__end">On-device</span></div></div>' +
-        '<div class="oobe-actions"><button type="button" class="m-button m-button--secondary" data-action="oobe-skip">Skip</button><button type="button" class="m-button m-button--primary" data-action="oobe-next">Get Started</button></div></div>';
+      content = '<div class="oobe-cover">' + brandAppIcon() + '<h1 class="about-title">MiuixDesign</h1><p class="about-version">v0.1.0 (1)</p><p class="oobe-cover__lead">以 Miuix 为设计基准的 HTML 界面展示。选一种外观，认识组件，再用几个平静的步骤探索全部界面。</p>' +
+        '<div class="about-card"><div class="about-row"><span>沿用 Miuix 设计语言</span><span class="about-row__end">Miuix</span></div><div class="about-row"><span>组件、引导与全部界面</span><span class="about-row__end">7 个界面</span></div><div class="about-row"><span>演示数据仅保存在本机</span><span class="about-row__end">本机</span></div></div>' +
+        '<div class="oobe-actions"><button type="button" class="m-button m-button--secondary" data-action="oobe-skip">跳过</button><button type="button" class="m-button m-button--primary" data-action="oobe-next">开始设置</button></div></div>';
     } else if (step === 1) {
-      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">Appearance</p><h1 class="oobe-title">Choose your mode.</h1><p class="oobe-lead">Light and Dark use the Miuix colour scheme. You can change this later in Theme Settings.</p></div>' +
-        themeCardsMarkup() + '<div class="card"><div class="list-row"><span class="list-row__title">Follow System</span>' + followSwitch() + '</div></div>' +
-        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next">Next</button></div></div>';
+      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">外观</p><h1 class="oobe-title">选择你的外观模式。</h1><p class="oobe-lead">浅色与深色均采用 Miuix 色板。稍后可在主题设置中随时修改。</p></div>' +
+        themeCardsMarkup() + '<div class="card"><div class="list-row"><span class="list-row__title">跟随系统</span>' + followSwitch() + '</div></div>' +
+        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next">下一步</button></div></div>';
     } else if (step === 2) {
-      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">Privacy &amp; Local Data</p><h1 class="oobe-title">Bright, with boundaries.</h1><p class="oobe-lead">This demo runs offline and keeps its state on this device. No account, analytics or remote fonts are used.</p></div>' +
-        '<div class="card"><div class="privacy-row"><span class="privacy-row__icon">' + icon('lock') + '</span><div><strong>Saved on this device only</strong><p>Theme, switches and OOBE progress are stored in localStorage.</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('refresh') + '</span><div><strong>Works offline</strong><p>Every style, icon and script is shipped inside this static site.</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('trash') + '</span><div><strong>Clear any time</strong><p>Settings → Reset Demo Data restores all defaults and clears the icon cache.</p></div></div></div>' +
-        '<button type="button" class="consent-row" role="checkbox" aria-checked="' + !!o.accepted + '" data-action="toggle-path" data-path="oobe.accepted"><span class="m-check" aria-checked="' + !!o.accepted + '" aria-hidden="true">' + icon('check') + '</span><span>I understand that this demo stores its state only on this device.</span></button>' +
-        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next"' + (o.accepted ? '' : ' disabled') + '>Agree and Continue</button></div></div>';
+      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">隐私与本地数据</p><h1 class="oobe-title">明亮，但有边界。</h1><p class="oobe-lead">本演示离线运行，状态只保存在此设备上，不使用账户、统计分析或远程字体。</p></div>' +
+        '<div class="card"><div class="privacy-row"><span class="privacy-row__icon">' + icon('lock') + '</span><div><strong>只保存在这台设备</strong><p>主题、开关与引导进度存入 localStorage。</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('refresh') + '</span><div><strong>离线也能使用</strong><p>所有样式、图标与脚本都随这份静态站点一起加载。</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('trash') + '</span><div><strong>随时可以清空</strong><p>设置 → 重置演示数据会恢复默认值并清空图标缓存。</p></div></div></div>' +
+        '<button type="button" class="consent-row" role="checkbox" aria-checked="' + !!o.accepted + '" data-action="toggle-path" data-path="oobe.accepted"><span class="m-check" aria-checked="' + !!o.accepted + '" aria-hidden="true">' + icon('check') + '</span><span>我已知晓：本演示的状态仅保存在这台设备上。</span></button>' +
+        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next"' + (o.accepted ? '' : ' disabled') + '>同意并继续</button></div></div>';
     } else if (step === 3) {
-      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">Preferences</p><h1 class="oobe-title">Make it yours.</h1><p class="oobe-lead">Choose a few finishing touches. Every option is a real Miuix switch and can be changed later.</p></div>' +
-        '<div class="card"><div class="list-row"><span class="list-row__main"><span class="list-row__title">Haptic Feedback</span><span class="list-row__summary">Gentle feedback on supported devices</span></span>' + switchBtn('oobe.haptics', 'Haptic Feedback') + '</div><div class="list-row"><span class="list-row__main"><span class="list-row__title">Update Reminders</span><span class="list-row__summary">In-demo reminders only; nothing is sent</span></span>' + switchBtn('oobe.reminders', 'Update Reminders') + '</div><div class="list-row"><span class="list-row__main"><span class="list-row__title">Reduce Motion</span><span class="list-row__summary">Keep transitions quiet and immediate</span></span>' + switchBtn('reduceMotion', 'Reduce Motion') + '</div></div>' +
-        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next">Finish Setup</button></div></div>';
+      content = '<div class="oobe-step"><div class="oobe-step__head"><p class="section-label">偏好设置</p><h1 class="oobe-title">让它更像你。</h1><p class="oobe-lead">选择几个收尾选项。每一项都是真正的 Miuix 开关，之后也可以修改。</p></div>' +
+        '<div class="card"><div class="list-row"><span class="list-row__main"><span class="list-row__title">触感反馈</span><span class="list-row__summary">在支持的设备上提供轻触反馈</span></span>' + switchBtn('oobe.haptics', '触感反馈') + '</div><div class="list-row"><span class="list-row__main"><span class="list-row__title">更新提醒</span><span class="list-row__summary">仅作为演示提醒，不会发送任何内容</span></span>' + switchBtn('oobe.reminders', '更新提醒') + '</div><div class="list-row"><span class="list-row__main"><span class="list-row__title">减弱动效</span><span class="list-row__summary">让过渡保持安静、即时</span></span>' + switchBtn('reduceMotion', '减弱动效') + '</div></div>' +
+        '<div class="oobe-actions oobe-actions--single"><button type="button" class="m-button m-button--primary" data-action="oobe-next">完成设置</button></div></div>';
     } else {
-      var mode = resolveTheme() === 'dark' ? 'Dark Mode' : 'Light Mode';
-      content = '<div class="oobe-finish"><div class="finish-seal">' + icon('check') + '</div><h1 class="oobe-title">All set.</h1><p class="oobe-lead">Your choices are saved on this device. Home, Settings, Theme Settings and every other screen are ready to explore.</p>' +
-        '<div class="about-card"><div class="about-row"><span>Theme</span><span class="about-row__end">' + mode + '</span></div><div class="about-row"><span>Privacy notice</span><span class="about-row__end">Confirmed</span></div><div class="about-row"><span>MiuixDesign</span><span class="about-row__end">v0.1.0</span></div></div>' +
-        '<div class="oobe-actions"><button type="button" class="m-button m-button--secondary" data-action="oobe-prev">Back</button><button type="button" class="m-button m-button--primary" data-action="oobe-finish">Go to Home</button></div></div>';
+      var mode = resolveTheme() === 'dark' ? '深色模式' : '浅色模式';
+      content = '<div class="oobe-finish"><div class="finish-seal">' + icon('check') + '</div><h1 class="oobe-title">一切就绪。</h1><p class="oobe-lead">你的选择已保存在此设备。首页、设置、主题设置和其他所有界面都等待探索。</p>' +
+        '<div class="about-card"><div class="about-row"><span>外观</span><span class="about-row__end">' + mode + '</span></div><div class="about-row"><span>隐私说明</span><span class="about-row__end">已确认</span></div><div class="about-row"><span>MiuixDesign</span><span class="about-row__end">v0.1.0</span></div></div>' +
+        '<div class="oobe-actions"><button type="button" class="m-button m-button--secondary" data-action="oobe-prev">上一步</button><button type="button" class="m-button m-button--primary" data-action="oobe-finish">进入首页</button></div></div>';
     }
-    return '<section class="oobe-page' + (pastel ? ' oobe-page--pastel' : '') + '" aria-label="MiuixDesign first-run guide">' + oobeHeader(step, pastel) + '<main class="oobe-content">' + content + '</main></section>';
+    return '<section class="oobe-page' + (pastel ? ' oobe-page--pastel' : '') + '" aria-label="MiuixDesign 首次启动引导">' + oobeHeader(step, pastel) + '<main class="oobe-content">' + content + '</main></section>';
   }
 
   /* ---------- Installer ---------- */
@@ -311,34 +322,34 @@
     var running = status === 'running', done = status === 'done';
     var stage = status === 'idle' ? -1 : done ? 4 : p < 25 ? 0 : p < 50 ? 1 : p < 85 ? 2 : 3;
     var defs = [
-      { glyph: 'box', title: 'Prepare package', sub: 'Read manifest, icon and signature' },
-      { glyph: 'shield', title: 'Verify & inspect', sub: 'Check compatibility and permissions' },
-      { glyph: 'download', title: 'Install app files', sub: 'Write files to the demo install space' },
-      { glyph: 'check', title: 'Finish', sub: 'Clean up temporary files and add entry' }
+      { glyph: 'box', title: '准备安装包', sub: '读取清单、图标与签名信息' },
+      { glyph: 'shield', title: '校验与检查', sub: '模拟兼容性与权限检查' },
+      { glyph: 'download', title: '写入应用文件', sub: '将文件写入演示安装空间' },
+      { glyph: 'check', title: '完成', sub: '清理临时文件并创建入口' }
     ];
     var steps = defs.map(function (d, i) {
       var isDone = done || i < stage, isActive = running && i === stage;
       var cls = isDone ? ' is-done' : isActive ? ' is-active' : ' is-pending';
       return '<div class="install-step' + cls + '"><span class="install-step__mark">' + icon(isDone ? 'check' : d.glyph) + '</span><div class="install-step__copy"><span class="install-step__title">' + d.title + '</span><span class="install-step__sub">' + d.sub + '</span></div></div>';
     }).join('');
-    var statusLabel = done ? 'Installed' : running ? 'Installing' : 'Ready';
+    var statusLabel = done ? '已安装' : running ? '安装中' : '就绪';
     var actions = '';
-    if (running) actions = '<button type="button" class="m-button m-button--primary m-button--block" disabled><span class="spinner"></span>Installing…</button>';
-    else if (done) actions = '<div class="button-grid"><button type="button" class="m-button m-button--secondary" data-action="install-reset">Reset</button><a class="m-button m-button--primary" href="#/home">Done</a></div>';
-    else actions = '<button type="button" class="m-button m-button--primary m-button--block" data-action="install-start">Install Demo App</button>';
+    if (running) actions = '<button type="button" class="m-button m-button--primary m-button--block" disabled><span class="spinner"></span>正在安装…</button>';
+    else if (done) actions = '<div class="button-grid"><button type="button" class="m-button m-button--secondary" data-action="install-reset">重置</button><a class="m-button m-button--primary" href="#/home">完成</a></div>';
+    else actions = '<button type="button" class="m-button m-button--primary m-button--block" data-action="install-start">开始演示安装</button>';
     var opts = [
-      ['recommended', 'Recommended', 'Install for the current user (demo)'],
-      ['preserve', 'Keep data', 'Reinstall and keep demo data'],
-      ['work', 'Work profile', 'Install to a separate demo profile']
+      ['recommended', '推荐安装', '仅为当前用户安装（演示）'],
+      ['preserve', '保留数据', '重新安装并保留演示数据'],
+      ['work', '工作资料', '安装到独立的工作资料空间（演示）']
     ].map(function (o) {
       var checked = (ins.option || 'recommended') === o[0];
       return '<button type="button" class="list-row option-row" role="radio" aria-checked="' + checked + '" data-action="set-path" data-path="installer.option" data-value="' + o[0] + '"' + (running ? ' disabled' : '') + '><span class="m-radio" aria-checked="' + checked + '" aria-hidden="true"></span><span class="list-row__main"><span class="list-row__title">' + o[1] + '</span><span class="list-row__summary">' + o[2] + '</span></span></button>';
     }).join('');
-    return '<section class="page page--installer"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">Installer</h1><p class="page-sub">InstallerX-inspired flow · simulated only</p></div></header>' +
-      '<div class="card installer-app"><span class="installer-app__icon">' + icon('edit') + '</span><div class="installer-app__copy"><div class="installer-app__name">Aurora Notes</div><div class="installer-app__meta">com.miuixdesign.notes · v1.2.0</div></div><span class="installer-status">' + statusLabel + '</span></div>' +
-      '<p class="section-label">Progress</p><div class="card card--pad"><div class="install-progress__head"><span class="install-progress__label">Installation</span><span class="install-progress__value">' + p + '%</span></div><div class="m-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="Installation progress"><div class="m-progress__bar" style="width:' + p + '%"></div></div><div class="install-steps">' + steps + '</div><div class="installer-actions">' + actions + '</div></div>' +
-      '<p class="section-label">Options</p><div class="card" role="radiogroup" aria-label="Install options">' + opts + '</div>' +
-      '<p class="section-label">Permissions</p><div class="card"><div class="privacy-row"><span class="privacy-row__icon">' + icon('folder') + '</span><div><strong>Storage</strong><p>Save notes attachments (simulated)</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('bell') + '</span><div><strong>Notifications</strong><p>Optional reminders (simulated)</p></div></div></div></section>';
+    return '<section class="page page--installer"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">安装器</h1><p class="page-sub">参考 InstallerX 的安装流程 · 仅作模拟</p></div></header>' +
+      '<div class="card installer-app"><span class="installer-app__icon">' + icon('edit') + '</span><div class="installer-app__copy"><div class="installer-app__name">极光笔记</div><div class="installer-app__meta">com.miuixdesign.notes · v1.2.0</div></div><span class="installer-status">' + statusLabel + '</span></div>' +
+      '<p class="section-label">进度</p><div class="card card--pad"><div class="install-progress__head"><span class="install-progress__label">安装进度</span><span class="install-progress__value">' + p + '%</span></div><div class="m-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="安装进度"><div class="m-progress__bar" style="width:' + p + '%"></div></div><div class="install-steps">' + steps + '</div><div class="installer-actions">' + actions + '</div></div>' +
+      '<p class="section-label">安装选项</p><div class="card" role="radiogroup" aria-label="安装选项">' + opts + '</div>' +
+      '<p class="section-label">所需权限</p><div class="card"><div class="privacy-row"><span class="privacy-row__icon">' + icon('folder') + '</span><div><strong>存储</strong><p>保存笔记附件（模拟）</p></div></div><div class="privacy-row"><span class="privacy-row__icon">' + icon('bell') + '</span><div><strong>通知</strong><p>可选的更新提醒（模拟）</p></div></div></div></section>';
   }
 
   /* ---------- App icons ---------- */
@@ -346,41 +357,41 @@
     var c = iconCache, s = c.stats, list = state.ui.appsBatch ? APPS : APPS.slice(0, 8);
     var rows = list.map(function (app) { return '<div class="app-row"><img class="app-icon" data-app-icon="' + esc(app.id) + '" alt="" width="45" height="45"><div class="app-row__copy"><span class="app-row__name">' + esc(app.name) + '</span><span class="app-row__meta">' + esc(app.meta) + '</span></div><span class="app-row__version">v' + esc(app.version) + '</span></div>'; }).join('');
     function statRow(key, label) { return '<div class="list-row"><span class="list-row__title">' + label + '</span><span class="list-row__value" data-cache-stat="' + key + '">' + s[key] + '</span></div>'; }
-    return '<section class="page page--apps"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">App Icons</h1><p class="page-sub" id="appsSub">Async LRU cache · ' + c.entries.size + ' / ' + c.capacity + ' stored</p></div></header>' +
-      '<p class="section-label">Cache</p><div class="card">' + statRow('hits', 'Cache hits') + statRow('misses', 'Cache misses') + statRow('loads', 'Icons loaded') + statRow('evictions', 'Evicted entries') + '</div>' +
-      '<p class="section-label">Actions</p><div class="apps-actions"><button type="button" class="m-button m-button--secondary" data-action="cache-reload">Reload current</button><button type="button" class="m-button m-button--primary" data-action="cache-stress">Load all 30</button><button type="button" class="m-button m-button--secondary apps-actions__wide" data-action="cache-clear">Clear cache</button></div>' +
-      '<p class="section-label">App Icons</p><div class="card app-list" id="appList">' + rows + '</div>' +
-      '<p class="apps-note">Cache key: appId + “:icon”. Capacity is 12 entries; in-flight loads for the same key share one Promise. This is a count-bounded demo inspired by KernelSU AppIconCache.</p></section>';
+    return '<section class="page page--apps"><header class="page-head"><div class="page-head__copy"><h1 class="page-title">应用图标</h1><p class="page-sub" id="appsSub">异步 LRU 缓存 · ' + c.entries.size + ' / ' + c.capacity + ' 已存储</p></div></header>' +
+      '<p class="section-label">缓存统计</p><div class="card">' + statRow('hits', '缓存命中') + statRow('misses', '缓存未命中') + statRow('loads', '已加载图标') + statRow('evictions', '已淘汰条目') + '</div>' +
+      '<p class="section-label">操作</p><div class="apps-actions"><button type="button" class="m-button m-button--secondary" data-action="cache-reload">重新加载当前</button><button type="button" class="m-button m-button--primary" data-action="cache-stress">加载全部 30 项</button><button type="button" class="m-button m-button--secondary apps-actions__wide" data-action="cache-clear">清空缓存</button></div>' +
+      '<p class="section-label">应用图标</p><div class="card app-list" id="appList">' + rows + '</div>' +
+      '<p class="apps-note">缓存键为 appId + “:icon”。容量为 12 项；同一键的并发加载共享同一个 Promise。这是受 KernelSU AppIconCache 启发、按条目数设限的演示。</p></section>';
   }
 
   /* ---------- navigation + dialogs + sheets ---------- */
   function renderNav(route) {
-    return '<nav class="bottom-nav" aria-label="Main navigation">' + NAV_ITEMS.map(function (it) {
+    return '<nav class="bottom-nav" aria-label="主导航">' + NAV_ITEMS.map(function (it) {
       var active = route === it.id;
       return '<a class="nav-item' + (active ? ' is-active' : '') + '" href="#/' + it.id + '" data-nav="' + it.id + '"' + (active ? ' aria-current="page"' : '') + '>' + icon(it.icon) + '<span>' + esc(it.label) + '</span>' + (it.dot ? '<span class="nav-item__dot" aria-hidden="true"></span>' : '') + '</a>';
     }).join('') + '</nav>';
   }
   function renderDialog(name) {
-    if (name === 'reset') return '<div class="overlay" data-action="backdrop-close"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">Reset demo data?</h2><p class="dialog__text">Theme, switches, OOBE progress and the icon cache will return to their defaults. This cannot be undone.</p><div class="dialog__actions"><button type="button" class="m-button m-button--secondary" data-action="close-overlay">Cancel</button><button type="button" class="m-button m-button--primary" data-action="confirm-reset">Reset</button></div></div></div>';
-    if (name === 'demo') return '<div class="overlay" data-action="backdrop-close"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">Miuix Dialog</h2><p class="dialog__text">A rounded surface, a clear title and two calm actions. Try Escape, the backdrop, Cancel or Confirm.</p><div class="dialog__actions"><button type="button" class="m-button m-button--secondary" data-action="close-overlay">Cancel</button><button type="button" class="m-button m-button--primary" data-action="close-toast">Confirm</button></div></div></div>';
-    if (name === 'license') return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">MIT License</h2><div class="dialog__body license-body"><p>Copyright © 2026 xinya28</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.</p><p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND. See the repository LICENSE file for the full text.</p></div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">Close</button></div></div></div>';
-    if (name === 'thirdparty') return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">Third Party Licenses</h2><div class="dialog__body license-body"><p>The MiuixDesign HTML implementation is original and released under the <strong>MIT License</strong>.</p><p>Design language, colour token values and component dimensions were studied from the open-source <strong>Miuix</strong> project by compose-miuix-ui (Apache-2.0). The interface was rebuilt for the Web; no Miuix Kotlin source, application binary or brand artwork is redistributed here.</p><p>Other design references — AndroidX / Jetpack Compose, AndroidLiquidGlass, HyperCeiler, InstallerX-Revived and KernelSU — are linked for attribution and remain under their own licenses.</p></div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">Close</button></div></div></div>';
+    if (name === 'reset') return '<div class="overlay" data-action="backdrop-close"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">重置演示数据？</h2><p class="dialog__text">主题、开关、OOBE 进度与图标缓存都会恢复到默认值，此操作无法撤销。</p><div class="dialog__actions"><button type="button" class="m-button m-button--secondary" data-action="close-overlay">取消</button><button type="button" class="m-button m-button--primary" data-action="confirm-reset">重置</button></div></div></div>';
+    if (name === 'demo') return '<div class="overlay" data-action="backdrop-close"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">Miuix 对话框</h2><p class="dialog__text">圆润的表面、清晰的标题与两个平静的操作。可以试试 Escape、点击遮罩、取消或确认。</p><div class="dialog__actions"><button type="button" class="m-button m-button--secondary" data-action="close-overlay">取消</button><button type="button" class="m-button m-button--primary" data-action="close-toast">确认</button></div></div></div>';
+    if (name === 'license') return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">MIT 许可证</h2><div class="dialog__body license-body"><p>Copyright © 2026 xinya28</p><p>特此授予任何获得本软件及相关文档副本的人免费使用、复制、修改、合并、发布、分发、再许可和／或销售本软件的权利，但需保留上述版权声明与许可声明。</p><p>本软件按“原样”提供，不附带任何形式的明示或暗示担保。完整条款请查看仓库中的 LICENSE 文件。</p></div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">关闭</button></div></div></div>';
+    if (name === 'thirdparty') return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">第三方许可</h2><div class="dialog__body license-body"><p>MiuixDesign 的 HTML 实现为原创代码，以 <strong>MIT 许可证</strong> 发布。</p><p>设计语言、颜色 token 数值与组件尺寸参考了 compose-miuix-ui 的开源项目 <strong>Miuix</strong>（Apache-2.0）。界面为 Web 重新实现，不包含 Miuix 的 Kotlin 源代码、应用二进制或品牌图形。</p><p>其他设计参考项目——AndroidX / Jetpack Compose、AndroidLiquidGlass、HyperCeiler、InstallerX-Revived、KernelSU——仅作为署名与研究参考，各自遵循其原有许可。</p></div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">关闭</button></div></div></div>';
     if (name === 'references') {
       var items = REFERENCES.map(function (r, i) { return '<a class="reference-item" href="' + r.url + '" target="_blank" rel="noopener"><span class="reference-item__index">' + (i + 1) + '</span><span class="reference-item__copy"><strong>' + esc(r.name) + '</strong><small>' + esc(r.role) + '</small></span>' + icon('external') + '</a>'; }).join('');
-      return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">Design References</h2><p class="dialog__text">MiuixDesign studies design ideas from these projects. All interface code in this showcase is original.</p><div class="reference-list">' + items + '</div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">Close</button></div></div></div>';
+      return '<div class="overlay" data-action="backdrop-close"><div class="dialog dialog--wide" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><h2 class="dialog__title" id="dlgTitle">设计参考</h2><p class="dialog__text">MiuixDesign 从这些项目中学习设计思路；本展示中的所有界面实现均为原创。</p><div class="reference-list">' + items + '</div><div class="dialog__actions dialog__actions--single"><button type="button" class="m-button m-button--primary" data-action="close-overlay">关闭</button></div></div></div>';
     }
     return '';
   }
   function renderSheet(name) {
     var links = [
-      ['sparkles', 'OOBE Guide', 'oobe', 'Five calm steps, saved on this device'],
-      ['box', 'Installer', 'installer', 'Simulated Aurora Notes install flow'],
-      ['apps', 'App Icons', 'apps', 'Async LRU cache experiment'],
-      ['tune', 'Theme Settings', 'theme', 'Light, Dark and interaction options'],
-      ['settings', 'Settings', 'settings', 'Layout and demo controls'],
-      ['info', 'About', 'about', 'Version, references and license']
+      ['sparkles', 'OOBE 首次引导', 'oobe', '五个平静的步骤，选择保存在本机'],
+      ['box', '安装器', 'installer', '极光笔记的模拟安装流程'],
+      ['apps', '应用图标', 'apps', '异步 LRU 图标缓存实验'],
+      ['tune', '主题设置', 'theme', '浅色、深色与交互选项'],
+      ['settings', '设置', 'settings', '布局与演示控制'],
+      ['info', '关于', 'about', '版本、参考与许可证']
     ].map(function (r) { return '<a class="sheet__row" href="#/' + r[2] + '"' + (r[2] === 'oobe' ? ' data-nav="oobe"' : '') + '><span class="list-row__leading">' + icon(r[0]) + '</span><span class="grow"><span class="list-row__title">' + r[1] + '</span><span class="list-row__summary">' + r[3] + '</span></span>' + icon('chevronRight') + '</a>'; }).join('');
-    return '<div class="overlay overlay--sheet" data-action="backdrop-close"><div class="sheet" role="dialog" aria-modal="true" aria-label="Explore MiuixDesign"><div class="sheet__handle"></div><h2 class="sheet__title">Explore MiuixDesign</h2>' + links + '</div></div>';
+    return '<div class="overlay overlay--sheet" data-action="backdrop-close"><div class="sheet" role="dialog" aria-modal="true" aria-label="探索 MiuixDesign"><div class="sheet__handle"></div><h2 class="sheet__title">探索 MiuixDesign</h2>' + links + '</div></div>';
   }
   function renderPortal() {
     var portal = document.getElementById('portal');
@@ -401,6 +412,7 @@
 
   /* ---------- dynamic effects ---------- */
   var installTimer = null;
+  var introTimer = null;
   var fpsRaf = 0;
   function startInstallSimulation() {
     if (installTimer) return;
@@ -411,7 +423,7 @@
       if (p >= 100) {
         clearInterval(installTimer); installTimer = null; state.installer.progress = 100; state.installer.status = 'done'; persist();
         if (routeId() === 'installer') App.render();
-        toast('Aurora Notes installed (demo)', 'check'); haptic();
+        toast('极光笔记已安装完成（演示）', 'check'); haptic();
       } else {
         state.installer.progress = p; persist();
         if (routeId() === 'installer') App.render();
@@ -444,6 +456,11 @@
   function afterRender(route) {
     if (route === 'home') { filterHome(); startFpsMeter(); } else { cancelAnimationFrame(fpsRaf); fpsRaf = 0; }
     if (route === 'apps') hydrateAppIcons();
+    if (route === 'oobe' && state.oobe.intro) {
+      clearTimeout(introTimer);
+      var still = state.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      introTimer = setTimeout(function () { introTimer = null; state.oobe.intro = false; persist(); AppRender(); }, still ? 1100 : 2900);
+    } else if (route !== 'oobe' && introTimer) { clearTimeout(introTimer); introTimer = null; }
     focusOverlay();
   }
 
@@ -468,7 +485,7 @@
   }
 
   /* ---------- events ---------- */
-  function closeToastAction() { closeOverlay(); toast('Confirmed'); }
+  function closeToastAction() { closeOverlay(); toast('已确认'); }
   function confirmReset() {
     stopInstallTimer(); closeOverlay(); iconCache.clear();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
@@ -477,13 +494,13 @@
     Object.keys(fresh).forEach(function (k) { state[k] = fresh[k]; });
     applyTheme(); persist();
     if (routeId() === 'home') AppRender(); else window.location.hash = '#/home';
-    toast('Demo data restored to defaults', 'refresh');
+    toast('演示数据已恢复默认', 'refresh');
   }
   document.addEventListener('click', function (ev) {
     var target = ev.target;
     if (!(target instanceof Element)) return;
     var navOobe = target.closest('a[data-nav="oobe"]');
-    if (navOobe) { if (state.oobe.completed || state.oobe.step >= 4) { state.oobe.step = 0; state.oobe.accepted = false; state.oobe.completed = false; persist(); } }
+    if (navOobe) { state.oobe = { step: 0, accepted: false, haptics: state.oobe.haptics !== false, reminders: state.oobe.reminders !== false, completed: false, intro: true }; persist(); }
     var a = target.closest('[data-action]'); if (!a) return;
     var action = a.dataset.action;
     if (action === 'backdrop-close') { if (ev.target === a) closeOverlay(); return; }
@@ -495,16 +512,17 @@
       case 'cycle': { var cycPath = a.dataset.path, vals = (a.dataset.values || '').split('|'); var cur = String(getPath(cycPath)); var idx = vals.indexOf(cur); setPath(cycPath, vals[(idx + 1) % vals.length]); persist(); AppRender(); haptic(); break; }
       case 'set-theme': { state.theme = a.dataset.value === 'dark' ? 'dark' : 'light'; state.followSystem = false; persist(); AppRender(); haptic(); break; }
       case 'set-path': { setPath(a.dataset.path, a.dataset.value); persist(); AppRender(); haptic(); break; }
-      case 'restart-oobe': { state.oobe = { step: 0, accepted: false, haptics: true, reminders: true, completed: false }; closeOverlay(); persist(); if (routeId() === 'oobe') { AppRender(); window.scrollTo(0, 0); } else window.location.hash = '#/oobe'; break; }
-      case 'oobe-next': { if (state.oobe.step === 2 && !state.oobe.accepted) { toast('Please confirm the local data notice', 'info'); break; } if (state.oobe.step < 4) state.oobe.step++; persist(); AppRender(); window.scrollTo(0, 0); haptic(); break; }
+      case 'oobe-intro-skip': { if (introTimer) { clearTimeout(introTimer); introTimer = null; } state.oobe.intro = false; persist(); AppRender(); break; }
+      case 'restart-oobe': { state.oobe = { step: 0, accepted: false, haptics: true, reminders: true, completed: false, intro: true }; closeOverlay(); persist(); if (routeId() === 'oobe') { AppRender(); window.scrollTo(0, 0); } else window.location.hash = '#/oobe'; break; }
+      case 'oobe-next': { if (state.oobe.step === 2 && !state.oobe.accepted) { toast('请先确认本地数据说明', 'info'); break; } if (state.oobe.step < 4) state.oobe.step++; persist(); AppRender(); window.scrollTo(0, 0); haptic(); break; }
       case 'oobe-prev': { if (state.oobe.step > 0) state.oobe.step--; persist(); AppRender(); window.scrollTo(0, 0); break; }
       case 'oobe-finish': { state.oobe.completed = true; state.oobe.step = 4; persist(); window.location.hash = '#/home'; break; }
       case 'oobe-exit': case 'oobe-skip': { window.location.hash = '#/home'; break; }
       case 'install-start': { startInstallSimulation(); break; }
       case 'install-reset': { stopInstallTimer(); state.installer.status = 'idle'; state.installer.progress = 0; persist(); AppRender(); break; }
-      case 'cache-reload': { AppRender(); toast('Reloaded the current icon list', 'refresh'); break; }
-      case 'cache-stress': { state.ui.appsBatch = true; AppRender(); toast('Loading all 30 icons to exercise LRU eviction', 'zap'); break; }
-      case 'cache-clear': { iconCache.clear(); state.ui.appsBatch = false; AppRender(); toast('Icon cache cleared', 'trash'); break; }
+      case 'cache-reload': { AppRender(); toast('已重新加载当前图标列表', 'refresh'); break; }
+      case 'cache-stress': { state.ui.appsBatch = true; AppRender(); toast('正在加载全部 30 个图标，观察 LRU 淘汰', 'zap'); break; }
+      case 'cache-clear': { iconCache.clear(); state.ui.appsBatch = false; AppRender(); toast('图标缓存已清空', 'trash'); break; }
       case 'open-dialog': { state.ui.dialog = a.dataset.dialog || 'demo'; state.ui.sheet = null; AppRender(); break; }
       case 'open-sheet': { state.ui.sheet = a.dataset.sheet || 'home'; state.ui.dialog = null; AppRender(); break; }
       case 'close-overlay': { closeOverlay(); break; }
