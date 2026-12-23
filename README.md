@@ -1,173 +1,142 @@
 <div align="center">
-  <img src="site/assets/img/favicon.svg" width="88" alt="MiuixDesign 标志" />
+  <img src="site/favicon.svg" width="88" alt="MiuixDesign 标志" />
   <h1>MiuixDesign</h1>
-  <p><strong>严格按照 Miuix 的视觉语言做的 HTML UI 展示。</strong></p>
+  <p><strong>以已有开源仓库为底座，改出一套中文 Miuix HTML 界面展示。</strong></p>
   <p>
-    <a href="https://xinya28.github.io/MiuixDesign/"><img alt="Live demo" src="https://img.shields.io/badge/LIVE%20DEMO-xinya28.github.io%2FMiuixDesign-3482FF?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
-    <img alt="HTML showcase" src="https://img.shields.io/badge/STATUS-HTML%20awaiting%20review-F0F0F0?style=for-the-badge&logoColor=333333" />
-    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/LICENSE-MIT-12A67B?style=for-the-badge" /></a>
-  </p>
-  <p>
-    <img alt="HTML" src="https://img.shields.io/badge/HTML-vanilla%20%2F%20zero%20build-E44D26?style=flat-square&logo=html5&logoColor=white" />
-    <img alt="Miuix" src="https://img.shields.io/badge/Design-Miuix%20official%20tokens-3482FF?style=flat-square" />
-    <img alt="Offline" src="https://img.shields.io/badge/Runtime-offline%20%2F%20no%20requests-555555?style=flat-square" />
+    <a href="https://xinya28.github.io/MiuixDesign/"><img alt="在线预览" src="https://img.shields.io/badge/在线预览-xinya28.github.io%2FMiuixDesign-3482FF?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
+    <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+    <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" />
   </p>
 </div>
 
-![MiuixDesign 首页](docs/screenshots/home.jpg)
+![MiuixDesign 首页展示](docs/screenshots/home.jpg)
 
-> **当前阶段：只完成并交付 HTML 展示，等待验收。** 按最新要求，Android、Windows C++ 与 Windows C# 示例暂缓推进；本仓库当前只包含 HTML 展示、文档与测试，不包含原生平台源码或 Release 资产。验收通过后再继续平台部分。
+> **当前只交付 HTML 展示。** Android、Windows C++ 与 C# 示例暂时停止发布，等 HTML 验收通过后再继续。仓库当前不包含任何原生 Release。
 
-> **非官方声明**：MiuixDesign 是独立的设计实现，不是 Miuix、Xiaomi、HyperOS 或其他参考项目的官方产品，也没有获得其背书。我们研究并采用公开的 Miuix 颜色 token 与组件尺寸来对齐视觉语言，不包含其品牌 Logo 或 Kotlin 源代码副本。
+## 这次直接用了什么仓库
+
+上一版从头手写 HTML/CSS 的做法已停用。本次直接以公开仓库 **[FireGuo1145/miuix-react](https://github.com/FireGuo1145/miuix-react)** 的完整源码为底座（固定提交 <code>559d646097804a074c1c8baf18fd5de8e5f7c58e</code>），保留其移植自 **[compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix)** 的主题、组件、图标与 Vite Demo，再做修改：
+
+- <code>src/miuix/</code>：<strong>直接沿用上游</strong>的 Miuix React 移植——53 个语义色 token、14 个文字样式、36 个 HyperOS 风格 SVG 图标，以及按钮、开关、复选、单选、滑块、输入、搜索、导航、对话框、底部面板、偏好项、取色器等组件实现。
+- <code>src/demo/</code>：沿用上游的 Home / Icon / Color / TextStyle / Settings 五个 Demo 页、手机外框、顶部应用栏、悬浮底部导航与实时取色。
+- 本项目在这些上游代码上做了：<strong>简体中文界面、OOBE 开屏动画与五步引导、重新体验引导入口、主题状态持久化、按钮文字颜色修复、构建到 <code>site/</code> 的 Pages 部署配置、测试与截图脚本、本 README 与来源说明</strong>。
+- 没有把 Miuix 的 Kotlin 源码或 APK 拷进来；Web 实现来自上述 miuix-react 仓库。来源与授权情况请务必阅读 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 立即查看
 
-| 入口 | 地址 | 说明 |
-|---|---|---|
-| 在线预览 | [xinya28.github.io/MiuixDesign](https://xinya28.github.io/MiuixDesign/) | GitHub Pages 静态托管 |
-| 本地直接打开 | [site/index.html](site/index.html) | 双击即可，不需要构建 |
-| 本地静态服务器 | <code>python -m http.server 8080 -d site</code> | 打开 <code>http://localhost:8080</code> |
+| 入口 | 地址 |
+|---|---|
+| 在线预览 | [https://xinya28.github.io/MiuixDesign/](https://xinya28.github.io/MiuixDesign/) |
+| 源码仓库 | [https://github.com/xinya28/MiuixDesign](https://github.com/xinya28/MiuixDesign) |
+| 本地预览 | 在仓库根目录运行 <code>npm install</code> → <code>npm run build</code> → <code>npm run preview</code> |
 
-默认进入 **首页**（Miuix 风格组件总览）。页面底部悬浮胶囊导航可切换首页、引导、安装器、应用、设置；设置中可进入主题设置与关于。引导、主题设置、关于是沉浸式页面，按 Miuix 的页面结构隐藏底部导航。全站面向用户的文案均为简体中文，仅保留 MiuixDesign、OOBE、FPS、LRU 等品牌名或技术缩写。
+<code>site/</code> 是 <code>npm run build</code> 生成的静态产物，已随仓库提交，供 GitHub Pages 直接托管。项目不再承诺“双击 HTML 即可运行”，因为现在是 Vite 的标准 ES Module 构建，需要本地静态服务器或 Pages。
 
-## 这次按 Miuix 做了什么
+## 界面内容
 
-旧版 HTML 使用了大量自定义渐变、侧栏和装饰光晕，偏离了 Miuix 的克制视觉，已整体替换。新版直接对照 Miuix 官方浅色 / 深色截图与公开源码中的设计参数重建：
+### 五个来自上游的 Miuix Demo 页
 
-- **OOBE 开屏动画**：进入引导先播放约 2.9 秒的 Miuix 粉彩开屏动画——粉彩渐变与斜向流光扫过、应用图标缩放入场、三层圆角扩散环、标题与标语上浮、底部蓝色进度条；随后自动过渡到欢迎步骤，右上角可点击“跳过动画”。在减弱动效模式下缩短为 1.1 秒，直接进入引导。
+| 页面 | 内容 |
+|---|---|
+| **首页** | 搜索栏（含建议）、基础组件行、45×28 胶囊开关组的实际尺寸、三态复选、单选、按钮、标签行、面包屑、滑块、文本输入、进度 / 徽标 / 数字选择器、Miuix 偏好项、对话框、底部面板、底部提示条、取色器与玻璃表面 |
+| **图标** | 上游的 36 个 Miuix 风格矢量图标，带搜索与点击复制代码片段 |
+| **颜色** | 当前主题、浅色、深色与莫奈动态配色的 53 个语义 token 色卡，点击复制 |
+| **文字样式** | 上游的 14 个文字样式档位（title1–4、headline、subtitle、main、paragraph、body、button、footnote）中英文数字样例 |
+| **设置** | 颜色模式（浅色 / 深色 / 莫奈浅色 / 莫奈深色）、初始种子色取色器；顶部应用栏 / 底部导航栏 / 悬浮导航 / 角标 / 显示方式 / 悬浮工具栏 / 悬浮操作按钮；手机画框 / 全屏与 Android 状态栏；关于对话框；重新体验开屏引导 |
 
-- **默认色板严格采用 Miuix 公开 token**：浅色主色 <code>#3482FF</code>，页面灰底 <code>#F7F7F7</code>，纯白卡片 <code>#FFFFFF</code>，正文黑色；深色页面纯黑 <code>#000000</code>、卡片 <code>#242424</code>、主色 <code>#277AF7</code>。完整字段见 [miuix.css](site/assets/css/miuix.css)。
-- **开关几何按 <code>Switch.kt</code>**：轨道 49×28，滑块 20，起点 4，行程 21；包含浅色 / 深色 / 禁用开 / 禁用关的对应颜色。
-- **Miuix 卡片与排版**：无边框的 28px 大圆角卡片，宽松的列表行高，灰色分组标题（<code>#8C93B0</code>），大号轻中黑标题；关闭“启用超椭圆圆角”时卡片半径与按钮半径会一起变化。
-- **首页按官方截图重建**：大标题“首页”、搜索胶囊、分组标题 搜索栏 / 基础组件 / 开关 / 复选框 / 按钮 / 滑块 / 对话框与底部面板、起始 / 标题 / 摘要 / 结束列表行、4 个胶囊开关、6 个圆形复选状态、2×2 Miuix 按钮。全部可交互。
-- **设置按官方截图重建**：“显示 FPS 监视器”开关（开启后可在首页看到实时 FPS）、“主题设置”行、布局分组的标题显示、标题层级、底部导航显示 / 角标 / 悬浮 / 玻璃·纯色样式，全部真实控制页面。
-- **主题设置按官方截图重建**：并排的浅色模式 / 深色模式蓝色预览卡（选中带蓝色双描边）、跟随系统、莫奈动态取色、启用超椭圆圆角、启用模糊效果、启用滚动结束触感、启用减弱动效。
-- **关于页按官方截图的粉彩背景重建**：全屏浅蓝 → 淡粉 → 淡紫渐变（深色为深蓝渐变）、白色圆角应用图标、大号紫色 / 蓝色标题、半透明大圆角卡片与右侧灰色值 / 箭头。
-- **OOBE 用 Miuix 组件重做**：开屏流光动画之后进入 5 步流程；返回箭头、<code>1 / 5</code> 进度、粉彩欢迎与完成页、Miuix 模式选择、本地数据说明与未确认时禁用的继续按钮、触感反馈 / 更新提醒 / 减弱动效真实开关。开屏动画约 2.9 秒，可跳过；减弱动效时缩短为 1.1 秒。
-- **底部导航是 Miuix 悬浮胶囊**：白色 / 半透明胶囊、轻阴影、当前项浅灰圆角底，图标 + 标签；可在设置中切换是否悬浮、是否玻璃风格、是否显示角标。
+### 新增：中文 OOBE 与开屏动画
 
-## 界面与组件
+- 首次打开会先播放约 **2.9 秒** 的开屏动画：Miuix 粉彩渐变、斜向流光、图标缩放入场、三层圆角扩散环、标题与标语上浮、底部蓝色进度条。
+- 右上角可以点击“跳过动画”；开启系统“减弱动效”时缩短为 **1.1 秒**，仍会自动进入欢迎步骤。
+- 五步引导：欢迎 → 选择浅色 / 深色（真实切换 Miuix 主题）→ 隐私与本地数据说明（未勾选时“同意并继续”禁用）→ 偏好开关（触感、提醒、减弱动效）→ 一切就绪。
+- 完成后进入 Miuix React 展示；引导完成状态和颜色模式写入 localStorage，刷新后保留主题并跳过开屏。
+- “设置 → 其他 → 重新体验开屏引导”或桌面右上角的“重播引导”按钮可以重播整个开屏与 OOBE。
+- OOBE 全部使用简体中文，基于 <code>src/demo/Onboarding.tsx</code> 与 <code>src/demo/onboarding.css</code> 新增；后续桌面 / 移动端截图由 [scripts/capture.mjs](scripts/capture.mjs) 统一生成。
 
-### 七个界面
+### 本次对上游做的修正
 
-| 界面 | 入口 | 内容 |
-|---|---|---|
-| **首页** | 默认页；底部“首页” | Miuix 组件总览：搜索栏、基础组件、开关、复选框、按钮、滑块、对话框与底部面板，顶部快捷进入主题设置与探索面板 |
-| **OOBE 引导** | 底部“引导”；设置 → 重新体验首次引导 | 先播放开屏动画 → 欢迎 → 选择浅色 / 深色 → 隐私与本地数据确认 → 偏好设置 → 一切就绪；完成后进入首页。再次点击“引导”会重播开屏 |
-| **安装器** | 底部“安装器” | 虚构应用“极光笔记”的安装流程：准备 / 校验 / 写入 / 完成四个状态、选项单选框、0–100% 模拟进度、完成与重置 |
-| **应用图标** | 底部“应用” | 真实的异步图标 LRU 实验：容量 12，命中 / 未命中 / 加载 / 淘汰统计，重载、加载 30 项压力测试、清空缓存 |
-| **设置** | 底部“设置” | Miuix 风格设置页：FPS 监控、主题设置入口、布局分组、更多分组、重置数据确认对话框 |
-| **主题设置** | 设置 → 主题设置；首页右上角调节图标 | 模式预览卡、跟随系统、动态色彩、超椭圆圆角 / 模糊 / 滚动触感 / 减弱动效 |
-| **关于** | 设置 → 关于 MiuixDesign | Miuix 官方关于页风格粉彩页面：查看源码、设计参考、许可证、第三方许可与对应的 Miuix 对话框 |
-
-### 组件与交互细节
-
-- **开关**：原生语义 <code>role="switch"</code> 与 <code>aria-checked</code>；禁用态与三态复选完整展示。
-- **复选框**：圆形、默认 / 选中 / 减号三态及禁用态；首页前三个可点击切换。
-- **按钮**：次要 / 主要 / 已禁用的真实 Miuix 形态，支持 hover / active / focus-visible；演示点击弹出 Miuix 风格 Snackbar。
-- **搜索栏**：重新输入会即时筛选首页的分组，支持空状态；搜索词会在状态切换后保留。
-- **滑块**：自定义 Miuix 轨道和滑块，同时更新右侧百分比与下方进度条。
-- **对话框 / 底部面板**：真正的模态层，支持遮罩点击、Escape 关闭、焦点进入浮层、<code>aria-modal</code>、打开时锁定背景滚动。
-- **探索面板**：首页右上角三点、小按钮“显示底部面板”均可打开，提供所有界面的入口。
-- **主题持久化**：<code>theme</code>、<code>dynamicColor</code>、组件状态、OOBE 进度、布局开关全部保存在 localStorage；刷新后保留。
-- **重置数据**：设置 → 重置演示数据，二次确认后恢复默认主题、开关与搜索状态并清空图标缓存。
-- **减少动效 & 离线**：尊重 <code>prefers-reduced-motion</code>；运行时不加载外部字体、脚本、图片或分析器。
+- 修复 <code>App.tsx</code> 中 <code>MiuixTheme colorMode="light"</code> 把主题锁定为浅色、使“深色 / 浅色”按钮不生效的问题；现在主题受控且持久化。
+- 修复上游主题根节点的 <code>button { color: inherit }</code> 覆盖按钮文字颜色的问题：主按钮为白字、次按钮为深字、禁用按钮为对应禁用色。
+- 为测试把 Vite <code>base</code> 设为 <code>./</code>、<code>build.outDir</code> 设为 <code>site</code>；将项目名称与页面标题统一为 MiuixDesign。
+- 为上游 Demo 的所有可见界面文案补上中文；图标标识符、token 名称与文字样式 key 保留英文，作为组件 API / token 名。
+- 新增 [tests/smoke.mjs](tests/smoke.mjs)、[tests/check-links.mjs](tests/check-links.mjs)、[scripts/capture.mjs](scripts/capture.mjs) 与 GitHub Pages 发布步骤（见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)）。
 
 ## 截图
 
 | Miuix 首页 | 深色首页 |
 |:---:|:---:|
-| ![Home](docs/screenshots/home.jpg) | ![Home Dark](docs/screenshots/home-dark.jpg) |
-| **设置** | **主题设置** |
-| ![Settings](docs/screenshots/settings.jpg) | ![Theme Settings](docs/screenshots/theme.jpg) |
-| **主题设置 · 深色** | **关于** |
-| ![Theme Dark](docs/screenshots/theme-dark.jpg) | ![About](docs/screenshots/about.jpg) |
-| **关于 · 深色** | **安装器** |
-| ![About Dark](docs/screenshots/about-dark.jpg) | ![Installer](docs/screenshots/installer.jpg) |
-| **OOBE 开屏动画（流光 / 圆环扩散 / 进度）** | **OOBE 欢迎（粉彩）** |
-| ![OOBE Splash](docs/screenshots/oobe-splash.jpg) | ![OOBE Welcome](docs/screenshots/oobe-welcome.jpg) |
-| **应用图标 / LRU** | **OOBE · 选择外观** |
-| ![Apps](docs/screenshots/apps.jpg) | ![OOBE Theme](docs/screenshots/oobe-theme.jpg) |
-| **OOBE · 隐私与本地数据** | **OOBE · 偏好设置** |
-| ![OOBE Privacy](docs/screenshots/oobe-privacy.jpg) | ![OOBE Preferences](docs/screenshots/oobe-preferences.jpg) |
-| **OOBE · 一切就绪** | **移动端 OOBE 主题选择** |
-| ![OOBE Finish](docs/screenshots/oobe-finish.jpg) | ![Mobile OOBE Theme](docs/screenshots/mobile-oobe-theme.jpg) |
+| ![首页](docs/screenshots/home.jpg) | ![深色首页](docs/screenshots/home-dark.jpg) |
+| **图标** | **颜色** |
+| ![图标](docs/screenshots/icons.jpg) | ![颜色](docs/screenshots/colors.jpg) |
+| **文字样式** | **设置** |
+| ![文字样式](docs/screenshots/typography.jpg) | ![设置](docs/screenshots/settings.jpg) |
+| **设置 · 深色** | **OOBE 开屏动画（流光 / 圆环扩散 / 进度）** |
+| ![设置深色](docs/screenshots/settings-dark.jpg) | ![OOBE 开屏](docs/screenshots/oobe-splash.jpg) |
+| **OOBE 欢迎页** | **OOBE · 选择外观** |
+| ![OOBE 欢迎](docs/screenshots/oobe-cover.jpg) | ![OOBE 外观](docs/screenshots/oobe-theme.jpg) |
+| **OOBE · 深色预览** | **OOBE · 隐私与本地数据** |
+| ![OOBE 深色预览](docs/screenshots/oobe-theme-dark.jpg) | ![OOBE 隐私](docs/screenshots/oobe-privacy.jpg) |
+| **OOBE · 已确认（可继续）** | **OOBE · 偏好设置（深色）** |
+| ![OOBE 已确认](docs/screenshots/oobe-privacy-checked.jpg) | ![OOBE 偏好](docs/screenshots/oobe-preferences-dark.jpg) |
+| **OOBE · 一切就绪（深色）** | **移动端 · OOBE 开屏** |
+| ![OOBE 完成](docs/screenshots/oobe-finish-dark.jpg) | ![移动端 OOBE 开屏](docs/screenshots/mobile-oobe-splash.jpg) |
 
 <p align="center">
-  <img src="docs/screenshots/mobile-home.jpg" width="190" alt="移动端首页" />
-  <img src="docs/screenshots/mobile-settings.jpg" width="190" alt="移动端设置" />
-  <img src="docs/screenshots/mobile-theme.jpg" width="190" alt="移动端主题设置" />
-  <img src="docs/screenshots/mobile-about.jpg" width="190" alt="移动端关于" />
+  <img src="docs/screenshots/mobile-home.jpg" width="180" alt="移动端首页" />
+  <img src="docs/screenshots/mobile-settings.jpg" width="180" alt="移动端设置" />
+  <img src="docs/screenshots/mobile-oobe-cover.jpg" width="180" alt="移动端 OOBE 欢迎页" />
+  <img src="docs/screenshots/mobile-oobe-theme.jpg" width="180" alt="移动端 OOBE 选择外观" />
 </p>
 
-## 运行与测试
-
-无需构建。直接打开 [site/index.html](site/index.html)，或用任意静态服务器。
+## 本地构建与测试
 
 <pre><code>npm install
-npm test
-npm run test:links</code></pre>
+npm run build       # tsc -b && vite build，输出到 site/
+npm run preview     # 预览构建产物
+npm test            # 8 组 Playwright Core 端到端断言
+npm run test:links  # 本地 Markdown 链接检查
+npm run capture     # 可选：重新生成 docs/screenshots</code></pre>
 
-测试使用 Playwright Core 驱动本机已安装的 Microsoft Edge / Chrome，直接打开真实的 <code>site/index.html</code>（不是桩页面）。当前 11 组端到端断言覆盖：
+测试用 Node 内置 HTTP 服务器托管 <code>site/</code>，用 Playwright Core 驱动本机 Edge / Chrome。浏览器不在默认路径时设置 <code>BROWSER_PATH</code>。当前的 8 组断言覆盖：
 
-1. 默认首页、Miuix 官方 token、5 项悬浮导航、开关 49×28 几何。
-2. 首页搜索过滤、开关、三态复选、滑块与进度条、按钮、Miuix 对话框与底部面板。
-3. 设置页行与右侧开关对齐、标题 / 导航开关、悬浮导航栏、实时 FPS。
-4. 主题设置：模式预览、跟随系统、动态色彩、超椭圆圆角、模糊、减弱动效。
-5. 主题在刷新后通过 localStorage 保留。
-6. OOBE 全程：开屏流光动画在减弱动效下自动过渡；模式选择、隐私门槛（未确认时下一步禁用）、偏好、完成；再次进入会重播开屏，可点击跳过动画并回到 1 / 5。
-7. 安装器：选项、模拟进度到 100%、四步全部完成、重置。
-8. App Icons：真实异步加载、命中、12 项容量触发淘汰、清空缓存。
-9. 关于：粉彩背景、四个入口、设计参考 / 许可证 / 第三方许可对话框。
-10. Reset Demo Data 恢复主题、开关与搜索状态。
-11. 390×844 移动端：7 条路由无横向溢出、导航显隐符合 Miuix 流程、开关几何保持一致。
-
-如浏览器不在常见路径，可设置 <code>BROWSER_PATH</code>。重新生成文档截图：<code>node scripts/capture.mjs</code>（需要 Playwright Core 与 Edge / Chromium）。
+1. 首次进入：开屏动画的流光、图标、跳过按钮与减弱动效自动过渡；
+2. 外观步骤：浅色 / 深色切换真实 Miuix 主题；
+3. 隐私门槛：未同意时按钮禁用，勾选后可继续；
+4. 偏好开关、完成 OOBE 并进入展示，localStorage 保存完成状态和主题；
+5. 刷新后跳过开屏、保留深色主题；
+6. 首页：搜索建议、开关、复选、按钮、对话框和底部面板的真实交互；
+7. 底部导航切换图标 / 颜色 / 文字样式 / 设置，以及从设置重新播放 OOBE；
+8. 390×844 移动端的展开流程无横向溢出、五项导航可用。
 
 ## 目录结构
 
 <pre><code>MiuixDesign/
-├─ site/                         # 完整、可直接打开的静态展示（GitHub Pages 来源）
-│  ├─ index.html
-│  ├─ manifest.webmanifest
-│  ├─ .nojekyll
-│  └─ assets/
-│     ├─ css/miuix.css           # Miuix token、组件、导航、浮层
-│     ├─ css/miuix-pages.css     # 各页面专属排版
-│     ├─ js/icons.js             # 原创线性图标（Miuix 风格重量）
-│     ├─ js/app.js               # 状态、视图、路由、事件委托、LRU、OOBE、安装模拟
-│     └─ img/favicon.svg
-├─ docs/
-│  ├─ ARCHITECTURE.md            # 状态模型、路由、缓存、扩展方式
-│  ├─ REFERENCES.md              # 与 Miuix 官方截图 / token 对照及各参考项目说明
-│  └─ screenshots/               # 文档截图
-├─ scripts/capture.mjs           # 截图脚本
-├─ tests/smoke.mjs               # 11 组端到端断言
-├─ tests/check-links.mjs         # 本地 Markdown 链接检查
-├─ package.json
-├─ LICENSE
+├─ src/
+│  ├─ miuix/                    # 来自 miuix-react 的 Miuix React 组件、主题、图标
+│  ├─ demo/                     # 上游 Demo 的中文改写
+│  │  ├─ App.tsx                # 主题状态、OOBE 入口、应用外壳
+│  │  ├─ HomePage.tsx           # Miuix 组件总览
+│  │  ├─ IconPage.tsx / ColorPage.tsx / TextStylePage.tsx
+│  │  ├─ SettingsPage.tsx / demo.css
+│  │  ├─ Onboarding.tsx         # 本项目新增：开屏 + 五步引导
+│  │  └─ onboarding.css
+│  └─ main.tsx
+├─ public/                      # favicon.svg、manifest.webmanifest、.nojekyll
+├─ site/                        # npm run build 产物（GitHub Pages 内容）
+├─ docs/screenshots/            # 文档截图
+├─ scripts/capture.mjs          # 截图脚本
+├─ tests/                       # smoke.mjs / check-links.mjs
+├─ index.html · vite.config.ts · tsconfig.json · package.json
+├─ LICENSE                      # 本项目新增内容的 MIT 许可
+├─ THIRD_PARTY_NOTICES.md       # 上游来源、提交与授权提示
 └─ README.md</code></pre>
 
-## 与 Miuix 上游的对应
+## 来源、授权与限制
 
-| Miuix 官方资料 | 本项目落点 |
-|---|---|
-| 官方截图 light-001 / dark-001（首页） | 首页的组件分组、基础组件行、开关 / 复选框网格、按钮网格、悬浮底部导航 |
-| 官方截图 light-005 / dark-005（设置） | 设置的标题与版本号、显示 FPS 监视器开关、主题设置行、布局分组列表、灰色右值与箭头 |
-| 官方截图 light-006 / dark-006（主题设置） | 浅色 / 深色两张蓝色预览卡、选中蓝框、跟随系统、动态色彩、外观与交互 |
-| 官方截图 light-007 / dark-007（关于） | 全屏粉彩 / 深蓝渐变、居中白色圆角应用图标、紫色 / 蓝色标题、两张半透明卡片与灰色右侧值 |
-| <code>miuix-ui/.../theme/Colors.kt</code> | 浅色 / 深色完整 token 映射与当前默认强调色 |
-| <code>miuix-ui/.../basic/Switch.kt</code> | 49×28 轨道、20 滑块、4 起始、21 行程；禁用态配色 |
-| 其他参考项目（AndroidX、AndroidLiquidGlass、HyperCeiler、InstallerX-Revived、KernelSU） | 声明式状态组织、OOBE 流程结构、关于 / 安装器信息结构、有界 LRU 图标缓存；详见 [docs/REFERENCES.md](docs/REFERENCES.md) |
-
-## 边界说明
-
-- **当前仅有 HTML 展示。** 原生平台示例（Android Kotlin、Windows C++、Windows C#）已按用户要求暂停推进，工作文件暂存在会话私有目录，不在本仓库中，也没有创建任何原生 Release。等 HTML 验收通过后再恢复。
-- 本展示不是可直接发布的 Miuix Compose Multiplatform 库，也不是 Miuix 官方 Web 实现；它是依照公开设计规范做的 HTML 展示。
-- 安装器、OOBE、FPS 监控、LRU 应用图标都是界面 / 前端逻辑演示；不会对系统做真实安装或更改。
-- 图标缓存为按条目数限制的演示（12 项），key 为 <code>appId + ":icon"</code>；KernelSU 原实现按 Bitmap 字节数设限，见 [docs/REFERENCES.md](docs/REFERENCES.md)。
-- 视觉验证主要在 Chromium 内核（Edge）；Firefox / Safari 未实测。建议在最新版 Edge / Chrome 查看。
-
-## 许可与参考
-
-本项目原创 HTML / CSS / JavaScript 与文档以 [MIT License](LICENSE) 发布，© 2026 xinya28。Miuix 设计 token 数值来自其 Apache-2.0 公开源码，相关名称与设计归原作者所有。更详细的来源、阅读日期与差异说明见 [docs/REFERENCES.md](docs/REFERENCES.md)，内部架构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+- **本项目新增内容**（OOBE 组件与样式、中文文案改写、测试、截图脚本、文档、构建配置的修改）以 [MIT License](LICENSE) 发布，© 2026 xinya28。
+- **直接沿用的 <code>miuix-react</code> 源码**来自 [FireGuo1145/miuix-react](https://github.com/FireGuo1145/miuix-react) 的公开仓库。复制时该仓库 <strong>没有提供 LICENSE 文件，package.json 也没有 license 字段</strong>；其 README 仅说明重建自 Miuix。本次是在你的明确要求下直接引用后修改。相关部分的著作权归原作者所有，公开再分发或商用前请向原作者确认授权；如上游作者要求，应移除或替换相关文件。
+- 设计语言参考：[compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix)（Apache-2.0）。本项目未包含其 Kotlin 源文件或品牌资产，仅通过 miuix-react 复用语义色值、组件形态与部分图标实现。
+- 当前只有 HTML 展示；OOBE 是界面演示，不连接系统安装器 / 权限 / 更新服务。原生 Android / C++ / C# 工作仍暂停，待 HTML 验收后继续。
+- 不加载外部字体或脚本；构建产物中的 JS / CSS / SVG 全部位于站点内，运行时不发网络请求（README 徽章图片除外）。
+- 授权细节和固定提交信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；架构与扩展见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。

@@ -1,35 +1,17 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-squircle="on" data-motion="on">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="MiuixDesign — 严格遵循 Miuix 视觉语言的 HTML UI 组件展示，包含 Home、OOBE、Installer、App Icons、Settings、Theme Settings 与 About。">
-  <meta name="theme-color" content="#F7F7F7">
-  <title>MiuixDesign — Miuix 风格 HTML 组件展示</title>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/css/miuix.css">
-  <link rel="stylesheet" href="assets/css/miuix-pages.css">
-  <script>
-    (function () {
-      try {
-        var s = JSON.parse(localStorage.getItem('miuixdesign:miuix:v1') || '{}');
-        var t = s.theme || 'light';
-        var dark = t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        if (s.squircle === false) document.documentElement.dataset.squircle = 'off';
-        if (s.motion === false) document.documentElement.dataset.motion = 'off';
-      } catch (e) {}
-    })();
-  </script>
-  <script src="assets/js/icons.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <div id="app" class="app-root"></div>
-  <div id="portal"></div>
-  <div id="snackbar-region" class="snackbar-region" aria-live="polite" aria-atomic="false"></div>
-  <noscript><div class="noscript"><strong>需要启用 JavaScript</strong><p>MiuixDesign 的组件交互与页面切换依赖 JavaScript，请启用后重新打开。</p></div></noscript>
-</body>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f7f7" />
+    <meta name="description" content="MiuixDesign — 基于 Miuix 设计语言的 HTML 界面展示、组件库与 OOBE 开屏引导。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>MiuixDesign · Miuix 风格 HTML 界面展示</title>
+    <script type="module" crossorigin src="./assets/index-BHKyuP6o.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cwo6nS2U.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

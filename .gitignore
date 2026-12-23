@@ -1,18 +1,16 @@
+# Dependencies
 node_modules/
-site/.DS_Store
-tests/artifacts/
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-windows-cpp/build/
-windows-cpp/.vs/
-windows-cpp/x64/
-windows-cpp/third_party/
-windows-csharp/bin/
-windows-csharp/obj/
-windows-csharp/publish/
+
+# Build outputs (site/ is committed because it is the GitHub Pages artifact)
 dist/
-*.user
-*.suo
-.vs/
+dist-lib/
+*.tsbuildinfo
+
+# Test and editor artifacts
+tests/artifacts/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.local
+*.log

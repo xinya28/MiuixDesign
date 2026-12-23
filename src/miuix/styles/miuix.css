@@ -1,0 +1,1121 @@
+/* ==========================================================================
+   Miuix React — HyperOS / MIUI Design System Stylesheet
+   Ported from compose-miuix-ui/miuix (Apache-2.0)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.miuix-theme-root {
+  --miuix-font: "MiSans", "PingFang SC", "HarmonyOS Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --miuix-radius-card: 16px;
+  --miuix-radius-button: 16px;
+  --miuix-radius-dialog: 28px;
+  --miuix-radius-sheet: 28px;
+  --miuix-radius-popup: 16px;
+  --miuix-radius-input: 16px;
+  --miuix-radius-pill: 9999px;
+  --miuix-ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --miuix-ease-out: cubic-bezier(0.2, 0.8, 0.25, 1);
+  --miuix-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  font-family: var(--miuix-font);
+  color: var(--miuix-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.miuix-theme-root button,
+.miuix-theme-root input,
+.miuix-theme-root textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.miuix-theme-root svg {
+  display: block;
+}
+
+/* --- MiuixIndication (Solid hold overlay, not Material ripple) --- */
+.miuix-pressable {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: box-shadow 150ms var(--miuix-ease-standard), transform 140ms var(--miuix-ease-out);
+}
+
+.miuix-pressable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--miuix-press-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--miuix-ease-standard);
+}
+
+.miuix-pressable:active:not(:disabled):not([aria-disabled="true"])::after,
+.miuix-pressable.miuix-pressed:not(:disabled):not([aria-disabled="true"])::after {
+  opacity: 1;
+  transition-duration: 40ms;
+}
+
+.miuix-pressable:disabled,
+.miuix-pressable[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* --- Surface & Card --- */
+.miuix-surface {
+  background: var(--miuix-surface);
+  color: var(--miuix-on-surface);
+}
+
+.miuix-card {
+  background: var(--miuix-surface-container);
+  color: var(--miuix-on-surface-container);
+  border-radius: var(--miuix-radius-card);
+  overflow: hidden;
+  transition: background-color 200ms ease, transform 140ms var(--miuix-ease-out);
+}
+
+.miuix-card-pressable:active {
+  transform: scale(0.985);
+}
+
+/* --- SmallTitle --- */
+.miuix-small-title {
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 28px 6px;
+  color: var(--miuix-on-background-variant);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+
+/* --- HorizontalDivider --- */
+.miuix-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--miuix-divider-line);
+  border: 0;
+  margin: 0;
+}
+
+/* --- BasicComponent (Foundational Miuix List Row) --- */
+.miuix-basic-component {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-basic-component-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miuix-basic-component-title {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--miuix-on-surface);
+  word-break: break-word;
+}
+
+.miuix-basic-component-summary {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--miuix-on-surface-variant-summary);
+  word-break: break-word;
+}
+
+.miuix-basic-component-end {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--miuix-on-surface-variant-actions);
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.miuix-basic-component.is-disabled .miuix-basic-component-title,
+.miuix-basic-component.is-disabled .miuix-basic-component-summary,
+.miuix-basic-component.is-disabled .miuix-basic-component-end,
+.miuix-basic-component.is-disabled .miuix-basic-component-start {
+  color: var(--miuix-disabled-on-surface);
+}
+
+/* --- Button & TextButton --- */
+.miuix-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--miuix-radius-button);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  background: var(--miuix-secondary-variant);
+  color: var(--miuix-on-secondary-variant);
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms var(--miuix-ease-out);
+}
+
+.miuix-button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.miuix-button-primary {
+  background: var(--miuix-primary);
+  color: var(--miuix-on-primary);
+}
+
+.miuix-button-danger {
+  background: var(--miuix-error);
+  color: var(--miuix-on-error);
+}
+
+.miuix-button:disabled {
+  background: var(--miuix-disabled-secondary-variant);
+  color: var(--miuix-disabled-on-secondary-variant);
+}
+
+.miuix-button-primary:disabled {
+  background: var(--miuix-disabled-primary-button);
+  color: var(--miuix-disabled-on-primary-button);
+}
+
+/* --- IconButton --- */
+.miuix-icon-button {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--miuix-on-surface);
+  overflow: visible;
+  cursor: pointer;
+}
+
+.miuix-icon-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--miuix-glass-border);
+  border-radius: 50%;
+  background: var(--miuix-glass-bg);
+  box-shadow: var(--miuix-glass-shadow), inset 0 0 0 1px var(--miuix-glass-inner-border);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.miuix-icon-button.is-floating::before {
+  opacity: 1;
+}
+
+.miuix-icon-button:disabled {
+  color: var(--miuix-disabled-on-surface);
+  cursor: default;
+}
+
+/* --- Switch (HyperOS Toggle with Thumb Scale & Drag Tracking) --- */
+.miuix-switch {
+  --switch-pos: 0;
+  --thumb-scale: 1;
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex: 0 0 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--miuix-secondary);
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: background-color 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+.miuix-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--miuix-on-secondary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  transform: translateX(calc(22px * var(--switch-pos))) scale(var(--thumb-scale));
+  transition: transform 220ms var(--miuix-ease-spring), background-color 200ms ease;
+}
+
+.miuix-switch[aria-checked="true"] {
+  --switch-pos: 1;
+  background: var(--miuix-primary);
+}
+
+.miuix-switch[aria-checked="true"]::after {
+  background: var(--miuix-on-primary);
+}
+
+.miuix-switch.is-pressed {
+  --thumb-scale: 1.127;
+}
+
+.miuix-switch:disabled {
+  cursor: default;
+  background: var(--miuix-disabled-secondary);
+}
+
+.miuix-switch:disabled::after {
+  background: var(--miuix-disabled-on-secondary);
+}
+
+.miuix-switch[aria-checked="true"]:disabled {
+  background: var(--miuix-disabled-primary);
+}
+
+.miuix-switch[aria-checked="true"]:disabled::after {
+  background: var(--miuix-disabled-on-primary);
+}
+
+/* --- Checkbox (Circular Miuix Tri-State with SinkFeedback & Stroke Draw) --- */
+.miuix-checkbox {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--miuix-secondary);
+  color: var(--miuix-on-primary);
+  cursor: pointer;
+  transition:
+    background-color 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1.2);
+}
+
+.miuix-checkbox:active:not(:disabled),
+.miuix-checkbox.is-pressed:not(:disabled) {
+  transform: scale(0.82);
+  transition-duration: 70ms;
+}
+
+.miuix-checkbox[aria-checked="true"],
+.miuix-checkbox[aria-checked="mixed"] {
+  background: var(--miuix-primary);
+}
+
+.miuix-checkbox:disabled {
+  cursor: default;
+  background: var(--miuix-disabled-secondary);
+}
+
+.miuix-checkbox[aria-checked="true"]:disabled,
+.miuix-checkbox[aria-checked="mixed"]:disabled {
+  background: var(--miuix-disabled-primary);
+  color: var(--miuix-disabled-on-primary);
+}
+
+.miuix-checkbox svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 130ms ease, transform 190ms cubic-bezier(0.2, 0.8, 0.25, 1.12);
+  pointer-events: none;
+}
+
+.miuix-checkbox[aria-checked="true"] .miuix-check-svg,
+.miuix-checkbox[aria-checked="mixed"] .miuix-mixed-svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.miuix-checkbox .miuix-check-svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 200ms var(--miuix-ease-out);
+}
+
+.miuix-checkbox[aria-checked="true"] .miuix-check-svg path {
+  stroke-dashoffset: 0;
+}
+
+/* --- RadioButton --- */
+.miuix-radio {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--miuix-secondary);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 140ms var(--miuix-ease-out);
+}
+
+.miuix-radio:active:not(:disabled) {
+  transform: scale(0.86);
+}
+
+.miuix-radio[aria-checked="true"] {
+  border-color: var(--miuix-primary);
+  background: var(--miuix-primary);
+}
+
+.miuix-radio-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--miuix-on-primary);
+  transform: scale(0);
+  transition: transform 200ms var(--miuix-ease-spring);
+}
+
+.miuix-radio[aria-checked="true"] .miuix-radio-dot {
+  transform: scale(1);
+}
+
+.miuix-radio:disabled {
+  cursor: default;
+  border-color: var(--miuix-disabled-secondary);
+}
+
+.miuix-radio[aria-checked="true"]:disabled {
+  border-color: var(--miuix-disabled-primary);
+  background: var(--miuix-disabled-primary);
+}
+
+/* --- Slider (HyperOS Thick Capsule Slider) --- */
+.miuix-slider {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--miuix-slider-background);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: transform 160ms var(--miuix-ease-out);
+}
+
+.miuix-slider.is-disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.miuix-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--miuix-primary);
+  border-radius: 999px;
+  pointer-events: none;
+  transition: background-color 180ms ease;
+}
+
+.miuix-slider.is-disabled .miuix-slider-fill {
+  background: var(--miuix-disabled-primary-slider);
+}
+
+.miuix-slider-keypoint {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--miuix-slider-key-point);
+  pointer-events: none;
+  transition: background-color 150ms ease;
+}
+
+.miuix-slider-keypoint.is-active {
+  background: var(--miuix-slider-key-point-foreground);
+}
+
+/* --- TextField --- */
+.miuix-textfield-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.miuix-textfield {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--miuix-radius-input);
+  background: var(--miuix-surface-container-high);
+  border: 2px solid transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.miuix-textfield.is-focused {
+  border-color: var(--miuix-primary);
+  background: var(--miuix-surface-container);
+}
+
+.miuix-textfield.is-error {
+  border-color: var(--miuix-error);
+}
+
+.miuix-textfield.is-disabled {
+  opacity: 0.55;
+}
+
+.miuix-textfield-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-textfield-input::placeholder {
+  color: var(--miuix-on-surface-container-high);
+}
+
+.miuix-textfield-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--miuix-on-surface-variant-summary);
+  padding-left: 4px;
+}
+
+.miuix-textfield-helper {
+  font-size: 12px;
+  color: var(--miuix-on-surface-variant-summary);
+  padding-left: 4px;
+}
+
+.miuix-textfield-helper.is-error {
+  color: var(--miuix-error);
+}
+
+/* --- SearchBar --- */
+.miuix-searchbar {
+  position: relative;
+  width: 100%;
+}
+
+.miuix-searchbar-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 24px;
+  background: var(--miuix-surface-container-highest);
+  border: 1.5px solid transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.miuix-searchbar.is-focused .miuix-searchbar-box {
+  border-color: var(--miuix-primary);
+  background: var(--miuix-surface-container);
+}
+
+.miuix-searchbar-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-searchbar-input::placeholder {
+  color: var(--miuix-on-surface-container-high);
+}
+
+.miuix-searchbar-suggestions {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: 48px;
+  border-radius: 18px;
+  background: var(--miuix-surface-container);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  border: 1px solid var(--miuix-divider-line);
+  animation: miuix-pop-in 180ms var(--miuix-ease-out);
+}
+
+.miuix-searchbar-suggestion {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-searchbar-suggestion + .miuix-searchbar-suggestion {
+  border-top: 1px solid var(--miuix-divider-line);
+}
+
+/* --- TabRow & TabRowWithContour --- */
+.miuix-tabrow {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+}
+
+.miuix-tabrow-contour {
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--miuix-surface-container-high);
+}
+
+.miuix-tabrow-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 12px;
+  background: var(--miuix-surface-container);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.25, 1), width 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  pointer-events: none;
+}
+
+.miuix-tabrow-contour .miuix-tabrow-indicator {
+  top: 4px;
+  bottom: 4px;
+}
+
+.miuix-tabrow-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--miuix-on-surface-variant-summary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 160ms ease;
+}
+
+.miuix-tabrow-item.is-selected {
+  color: var(--miuix-on-surface);
+  font-weight: 600;
+}
+
+/* --- Progress Indicators --- */
+.miuix-linear-progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--miuix-slider-background);
+  overflow: hidden;
+}
+
+.miuix-linear-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--miuix-primary);
+  transition: width 220ms var(--miuix-ease-out);
+}
+
+.miuix-linear-progress-indeterminate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  border-radius: 999px;
+  background: var(--miuix-primary);
+  animation: miuix-linear-indet 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes miuix-linear-indet {
+  0% {
+    left: -42%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.miuix-spinner-svg {
+  animation: miuix-spin 0.9s linear infinite;
+}
+
+@keyframes miuix-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Badge --- */
+.miuix-badge-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.miuix-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--miuix-error);
+  color: var(--miuix-on-error);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.miuix-badge-dot {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}
+
+/* --- TopAppBar (Collapsing Large Title + Compact Title + Glass Actions) --- */
+.miuix-topbar {
+  position: relative;
+  z-index: 15;
+  flex-shrink: 0;
+  width: 100%;
+  pointer-events: auto;
+  background: var(--miuix-surface);
+  transition: background-color 200ms ease;
+}
+
+.miuix-topbar-large-wrap {
+  position: relative;
+  overflow: hidden;
+  transition: height 60ms linear;
+}
+
+.miuix-topbar-compact-row {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.miuix-topbar-compact-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-topbar-large-title-box {
+  padding: 0 24px 10px;
+  transform-origin: left top;
+}
+
+.miuix-topbar-large-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  color: var(--miuix-on-surface);
+}
+
+.miuix-topbar-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--miuix-on-surface-variant-summary);
+}
+
+/* --- Floating Glass NavigationBar & Docked NavigationBar --- */
+.miuix-floating-nav {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: stretch;
+  padding: 4px;
+  border-radius: 32px;
+  border: 1px solid var(--miuix-glass-border);
+  background: var(--miuix-glass-bg);
+  box-shadow: var(--miuix-glass-shadow), inset 0 0 0 1px var(--miuix-glass-inner-border);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+
+.miuix-floating-nav-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 28px;
+  background: var(--miuix-nav-indicator);
+  transition:
+    transform 300ms var(--miuix-ease-standard),
+    width 300ms var(--miuix-ease-standard),
+    background-color 180ms ease;
+  pointer-events: none;
+}
+
+.miuix-floating-nav-indicator.is-pressed {
+  background: var(--miuix-nav-indicator-pressed);
+}
+
+.miuix-docked-nav {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: stretch;
+  padding: 4px 8px;
+  background: var(--miuix-surface-container);
+  border-top: 1px solid var(--miuix-divider-line);
+}
+
+.miuix-nav-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  color: var(--miuix-on-surface-variant-summary);
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, opacity 150ms ease, transform 140ms var(--miuix-ease-out);
+}
+
+.miuix-nav-item.is-selected {
+  color: var(--miuix-on-surface);
+  font-weight: 600;
+}
+
+.miuix-docked-nav .miuix-nav-item.is-selected {
+  color: var(--miuix-primary);
+}
+
+.miuix-nav-item:active {
+  opacity: 0.65;
+  transform: scale(0.95);
+}
+
+/* --- Dialog & BottomSheet Overlays (Enter + Exit Spring Transitions) --- */
+.miuix-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: var(--miuix-window-dimming);
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.miuix-overlay-backdrop.is-visible {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .miuix-overlay-backdrop.miuix-dialog-backdrop {
+    align-items: center;
+  }
+}
+
+.miuix-dialog-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: var(--miuix-radius-dialog);
+  background: var(--miuix-surface-container);
+  color: var(--miuix-on-surface);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  transition:
+    opacity 220ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.miuix-overlay-backdrop.is-visible .miuix-dialog-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.miuix-sheet-backdrop {
+  padding: 0;
+  align-items: flex-end;
+}
+
+.miuix-sheet-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--miuix-radius-sheet) var(--miuix-radius-sheet) 0 0;
+  background: var(--miuix-surface-container);
+  color: var(--miuix-on-surface);
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.18);
+  transform: translateY(100%);
+  transition: transform 280ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.miuix-overlay-backdrop.is-visible .miuix-sheet-card {
+  transform: translateY(0);
+}
+
+.miuix-sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--miuix-outline);
+  margin: 10px auto 6px;
+}
+
+/* --- ListPopup Menu (Exact Miuix DropdownImpl / OverlayListPopup with Enter + Exit Animation) --- */
+.miuix-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--miuix-window-dimming);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.miuix-popup-backdrop.is-visible {
+  opacity: 1;
+}
+
+.miuix-popup-menu {
+  position: fixed;
+  z-index: 121;
+  min-width: 204px;
+  max-width: min(86vw, 300px);
+  max-height: min(62vh, 420px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--miuix-surface-container);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--miuix-divider-line);
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.84) translateY(-6px);
+  transition:
+    opacity 190ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    transform 240ms cubic-bezier(0.22, 1.08, 0.36, 1);
+}
+
+.miuix-popup-menu.is-flipped {
+  transform-origin: bottom right;
+  transform: scale(0.84) translateY(6px);
+}
+
+.miuix-popup-menu.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.miuix-popup-item {
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--miuix-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--miuix-on-background);
+  cursor: pointer;
+}
+
+.miuix-popup-item.is-first {
+  padding-top: 18px;
+}
+
+.miuix-popup-item.is-last {
+  padding-bottom: 18px;
+}
+
+.miuix-popup-item.is-selected {
+  background: var(--miuix-tertiary-container);
+  color: var(--miuix-on-tertiary-container);
+}
+
+@keyframes miuix-popup-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Glass Surface --- */
+.miuix-glass {
+  border: 1px solid var(--miuix-glass-border);
+  background: var(--miuix-glass-bg);
+  box-shadow: var(--miuix-glass-shadow), inset 0 0 0 1px var(--miuix-glass-inner-border);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* --- Animations --- */
+@keyframes miuix-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes miuix-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes miuix-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes miuix-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miuix-theme-root * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* --- Button color precedence fix: the theme-root reset above otherwise inherits the wrong text color. --- */
+.miuix-theme-root .miuix-button { color: var(--miuix-on-secondary-variant); }
+.miuix-theme-root .miuix-button-primary { color: var(--miuix-on-primary); }
+.miuix-theme-root .miuix-button-danger { color: var(--miuix-on-error); }
+.miuix-theme-root .miuix-button:disabled { color: var(--miuix-disabled-on-secondary-variant); }
+.miuix-theme-root .miuix-button-primary:disabled { color: var(--miuix-disabled-on-primary-button); }
+

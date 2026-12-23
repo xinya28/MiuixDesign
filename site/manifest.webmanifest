@@ -1,17 +1,16 @@
 {
   "name": "MiuixDesign",
   "short_name": "MiuixDesign",
-  "description": "Miuix 风格的 HTML UI 组件展示",
-  "start_url": "./index.html#/home",
+  "description": "Miuix 风格 HTML 界面展示，包含组件、主题、图标与 OOBE 开屏引导。",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#F7F7F7",
-  "theme_color": "#3482FF",
+  "theme_color": "#F7F7F7",
   "icons": [
     {
-      "src": "assets/img/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/svg+xml"
     }
   ]
 }

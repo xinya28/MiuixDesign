@@ -2,10 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
-const files = ['README.md', ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)];
-for (const dir of ['android', 'windows-cpp', 'windows-csharp']) {
-  const p = path.join(root, dir, 'README.md'); if (fs.existsSync(p)) files.push(dir + '/README.md');
-}
+const files = ['README.md', 'THIRD_PARTY_NOTICES.md', ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)];
 const missing = [];
 let total = 0;
 for (const rel of files) {
