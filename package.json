@@ -1,0 +1,14 @@
+{
+  "name": "miuixdesign",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MiuixDesign — a luminous HTML UI playground inspired by HyperOS, with Android and Windows demo shells.",
+  "scripts": {
+    "serve": "npx http-server site -p 4173 -c-1",
+    "test": "node tests/smoke.mjs",
+    "test:links": "node tests/check-links.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
