@@ -1,7 +1,7 @@
 {
   "name": "miuixdesign",
   "version": "0.1.0",
-  "description": "MiuixDesign — a Miuix-faithful HTML showcase built on the miuix-react port, with a Chinese OOBE and opening animation.",
+  "description": "MiuixDesign — an integrated Chinese HTML showcase with a miuix-react UI base, Miuix official-style shell, HyperCeiler-inspired OOBE and a glass About page.",
   "type": "module",
   "main": "./dist-lib/miuix-react.umd.cjs",
   "module": "./dist-lib/miuix-react.js",

@@ -790,6 +790,18 @@
   color: var(--miuix-on-surface);
 }
 
+.miuix-topbar-compact-subtitle {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 12px);
+  transform: translateX(-50%);
+  color: var(--miuix-on-surface-variant-summary);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .miuix-topbar-large-title-box {
   padding: 0 24px 10px;
   transform-origin: left top;
@@ -1118,4 +1130,3 @@
 .miuix-theme-root .miuix-button-danger { color: var(--miuix-on-error); }
 .miuix-theme-root .miuix-button:disabled { color: var(--miuix-disabled-on-secondary-variant); }
 .miuix-theme-root .miuix-button-primary:disabled { color: var(--miuix-disabled-on-primary-button); }
-

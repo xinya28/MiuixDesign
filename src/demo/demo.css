@@ -1,3 +1,4 @@
+/* MiuixDesign app shell — aligned to miuix-kotlin-multiplatform/miuix example/web. */
 html,
 body,
 #root {
@@ -8,145 +9,190 @@ body,
   overflow: hidden;
 }
 
-.demo-stage {
-  position: relative;
+.miuix-theme-root {
   width: 100%;
   height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--miuix-surface);
-  transition: background-color 220ms ease;
-}
-
-.demo-stage.is-phone {
-  background: color-mix(in srgb, var(--miuix-surface) 90%, #888);
-}
-
-.demo-quick-controls {
-  position: fixed;
-  z-index: 40;
-  top: 16px;
-  right: 16px;
-  display: none;
-  gap: 8px;
-}
-
-@media (min-width: 640px) {
-  .demo-quick-controls {
-    display: flex;
-  }
-}
-
-.demo-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--miuix-outline);
-  background: var(--miuix-surface-container);
-  color: var(--miuix-on-surface);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  transition: transform 140ms ease, background-color 180ms ease;
-}
-
-.demo-pill-btn:active {
-  transform: scale(0.95);
-}
-
-.demo-device {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
   background: var(--miuix-surface);
 }
 
-@media (min-width: 640px) {
-  .demo-device.is-phone {
-    width: 390px;
-    height: min(94dvh, 844px);
-    border-radius: 36px;
-    box-shadow:
-      0 20px 60px rgba(0, 0, 0, 0.22),
-      0 0 0 1px var(--miuix-outline);
-  }
+.demo-shell {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--miuix-surface);
+  color: var(--miuix-on-surface);
+  transition: background-color 220ms ease;
 }
 
-.demo-device.is-full {
-  max-width: 960px;
-  margin: 0 auto;
+.demo-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .demo-screen-body {
   flex: 1;
   min-height: 0;
   position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
 }
 
-/* Android HyperOS Status Bar */
-.demo-status-bar {
-  flex-shrink: 0;
-  height: 32px;
-  padding: 8px 22px 0 24px;
+.demo-scaffold {
+  width: 100%;
+  height: 100%;
+}
+
+/* Desktop keeps the main page edge-to-edge with a persistent glass rail. */
+.demo-sidebar {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 248px;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 16px 0 16px 16px;
+  padding: 8px 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--miuix-glass-border);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--miuix-surface-container) 86%, transparent);
+  box-shadow: var(--miuix-glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+}
+
+.demo-sidebar-brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 700;
+  height: 42px;
+  padding: 0 24px;
+  flex: 0 0 auto;
+}
+
+.demo-sidebar-brand svg { width: 28px; height: 28px; }
+
+.demo-sidebar-nav,
+.demo-sidebar-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 8px;
+}
+
+.demo-sidebar-nav { margin-top: 10px; }
+
+.demo-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
   color: var(--miuix-on-surface);
-  background: var(--miuix-surface);
-  user-select: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 140ms var(--miuix-ease-out);
 }
 
-.demo-status-right {
+.demo-sidebar-item:hover { background: var(--miuix-press-overlay); }
+.demo-sidebar-item:active { transform: scale(0.985); }
+.demo-sidebar-item.is-selected { background: var(--miuix-nav-indicator-pressed); font-weight: 600; }
+.demo-sidebar-item:focus-visible { outline: 2px solid var(--miuix-primary); outline-offset: 2px; }
+.demo-sidebar-icon { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 auto; }
+.demo-sidebar-label { overflow: hidden; text-overflow: ellipsis; }
+
+.demo-sidebar-divider {
+  height: 1px;
+  margin: 12px 20px;
+  flex: 0 0 auto;
+  background: var(--miuix-divider-line);
+}
+
+@media (max-width: 1199px) {
+  .demo-sidebar {
+    flex-basis: 80px;
+    width: 80px;
+    align-items: stretch;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .demo-sidebar-brand { justify-content: center; padding: 0; }
+  .demo-sidebar-item { justify-content: center; padding: 0; }
+  .demo-sidebar-label { display: none; }
+  .demo-sidebar-divider { margin-left: 16px; margin-right: 16px; }
+}
+
+/* The mobile glass navigation keeps its surface neutral so the content stays legible. */
+.demo-shell .miuix-floating-nav {
+  border-color: color-mix(in srgb, var(--miuix-glass-border) 70%, transparent);
+  background: color-mix(in srgb, var(--miuix-surface-container) 78%, transparent);
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+}
+
+.miuix-theme-root[data-miuix-theme='dark'] .demo-shell .miuix-floating-nav {
+  background: color-mix(in srgb, var(--miuix-surface-container) 82%, transparent);
+}
+
+/* Responsive readability for the official-style dense demo content. */
+@media (min-width: 1024px) {
+  .demo-shell .miuix-small-title { padding-top: 16px; }
+}
+
+@media (max-width: 420px) {
+  .demo-shell .miuix-small-title { padding-left: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-sidebar-item { transition: none; }
+}
+
+/* Icon gallery: label-forward grid with the same calm Miuix rhythm as the official demo. */
+.demo-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.demo-icon-tile {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 72px;
+  padding: 12px 4px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--miuix-on-surface);
+  cursor: pointer;
 }
-
-.demo-speed {
-  font-size: 7px;
-  line-height: 7px;
-  text-align: center;
-  letter-spacing: -0.2px;
+.demo-icon-tile > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--miuix-on-surface-variant-summary);
+  font-size: 11px;
+  line-height: 14px;
 }
-
-.demo-network {
-  font-size: 8px;
-  font-weight: 800;
+@media (min-width: 840px) {
+  .demo-icon-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
-
-.demo-battery {
-  min-width: 22px;
-  height: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 3px;
-  border-radius: 3px;
-  background: #18c943;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
+@media (max-width: 380px) {
+  .demo-icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.demo-gesture-pill {
-  position: absolute;
-  z-index: 25;
-  left: 50%;
-  bottom: 6px;
-  width: 112px;
-  height: 4px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: var(--miuix-on-surface-variant-actions);
-  pointer-events: none;
-}
+.demo-anchor { display: block; height: 0; scroll-margin-top: 64px; }

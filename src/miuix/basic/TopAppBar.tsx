@@ -41,6 +41,7 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
   const isScrolled = scrollTop > 2;
   const elasticPull = !small && scrollTop <= 0 ? Math.max(0, overscrollY) : 0;
   const baseLargeHeight = subtitle ? 64 : 46;
+  const compactWithSubtitle = small && Boolean(subtitle);
 
   return (
     <header
@@ -56,7 +57,10 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
         ...style,
       }}
     >
-      <div className="miuix-topbar-compact-row">
+      <div
+        className="miuix-topbar-compact-row"
+        style={compactWithSubtitle ? { height: 64 } : undefined}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, zIndex: 2 }}>
           {navigationIcon}
         </div>
@@ -65,12 +69,16 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
           aria-hidden={!small && compactAlpha < 0.2}
           style={{
             opacity: compactAlpha,
+            top: compactWithSubtitle ? 'calc(50% - 9px)' : '50%',
             transform: `translate3d(-50%, calc(-50% + ${compactY.toFixed(2)}px), 0)`,
             filter: compactAlpha < 0.99 ? `blur(${((1 - compactAlpha) * 3).toFixed(2)}px)` : 'none',
           }}
         >
           {title}
-        </span>
+          </span>
+          {compactWithSubtitle && (
+            <span className="miuix-topbar-compact-subtitle">{subtitle}</span>
+          )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, zIndex: 2 }}>{actions}</div>
       </div>
 

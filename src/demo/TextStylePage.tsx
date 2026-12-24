@@ -27,35 +27,35 @@ const GROUPS: { title: string; entries: Entry[] }[] = [
   {
     title: '标题样式',
     entries: [
-      { key: 'title1', spec: '32px' },
-      { key: 'title2', spec: '24px' },
-      { key: 'title3', spec: '20px' },
-      { key: 'title4', spec: '18px' },
+      { key: 'title1', spec: '32sp' },
+      { key: 'title2', spec: '24sp' },
+      { key: 'title3', spec: '20sp' },
+      { key: 'title4', spec: '18sp' },
     ],
   },
   {
     title: '主标题样式',
     entries: [
-      { key: 'headline1', spec: '17px' },
-      { key: 'headline2', spec: '16px' },
+      { key: 'headline1', spec: '17sp' },
+      { key: 'headline2', spec: '16sp' },
     ],
   },
   {
     title: '正文样式',
     entries: [
-      { key: 'subtitle', spec: '14px / 粗体' },
-      { key: 'main', spec: '17px' },
-      { key: 'paragraph', spec: '17px / 行高 1.2em' },
-      { key: 'body1', spec: '16px' },
-      { key: 'body2', spec: '14px' },
-      { key: 'button', spec: '17px' },
+      { key: 'subtitle', spec: '14sp / 粗体' },
+      { key: 'main', spec: '17sp' },
+      { key: 'paragraph', spec: '17sp / 行高 1.2em' },
+      { key: 'body1', spec: '16sp' },
+      { key: 'body2', spec: '14sp' },
+      { key: 'button', spec: '17sp' },
     ],
   },
   {
     title: '注释样式',
     entries: [
-      { key: 'footnote1', spec: '13px' },
-      { key: 'footnote2', spec: '11px' },
+      { key: 'footnote1', spec: '13sp' },
+      { key: 'footnote2', spec: '11sp' },
     ],
   },
 ];

@@ -4,27 +4,35 @@ import {
   MiuixIcons,
   type MiuixIconName,
   SearchBar,
+  Slider,
   SmallTitle,
-  TopAppBar,
   useSnackbar,
 } from '../miuix';
 
-export interface IconPageProps {}
-
 const ALL_ICON_NAMES = Object.keys(MiuixIcons) as MiuixIconName[];
 
-export const IconPage: React.FC<IconPageProps> = () => {
+export const IconPage: React.FC = () => {
   const [query, setQuery] = useState('');
+  const [previewSize, setPreviewSize] = useState(26);
   const { showSnackbar } = useSnackbar();
 
-  const filtered = useMemo(() => {
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ALL_ICON_NAMES;
-    return ALL_ICON_NAMES.filter((name) => name.toLowerCase().includes(q));
+    const names = q
+      ? ALL_ICON_NAMES.filter((name) => name.toLowerCase().includes(q))
+      : ALL_ICON_NAMES;
+    const buckets = new Map<string, MiuixIconName[]>();
+    for (const name of names) {
+      const letter = name[0].toUpperCase();
+      const bucket = buckets.get(letter);
+      if (bucket) bucket.push(name);
+      else buckets.set(letter, [name]);
+    }
+    return [...buckets.entries()].sort(([a], [b]) => a.localeCompare(b));
   }, [query]);
 
   const copyIcon = (name: MiuixIconName) => {
-    const snippet = `<${name}Icon />`;
+    const snippet = `<MiuixIcons.${name} />`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(snippet).catch(() => {});
     }
@@ -32,58 +40,71 @@ export const IconPage: React.FC<IconPageProps> = () => {
   };
 
   return (
-    <div style={{ padding: '0 12px' }}>
-        <div style={{ margin: '8px 0 12px' }}>
-          <SearchBar query={query} onQueryChange={setQuery} placeholder="搜索 Miuix 图标" />
+    <div style={{ padding: '0 12px', marginTop: 8 }}>
+      <Card insidePadding="12px 16px" style={{ marginBottom: 12 }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: 4,
+            fontSize: 15,
+          }}
+        >
+          <span>图标预览大小</span>
+          <span style={{ color: 'var(--miuix-on-surface-variant-summary)', fontVariantNumeric: 'tabular-nums' }}>
+            {previewSize} px
+          </span>
         </div>
+        <Slider
+          value={previewSize}
+          onValueChange={(value) => setPreviewSize(Math.round(value))}
+          min={20}
+          max={40}
+          step={1}
+          ariaLabel="图标预览大小"
+        />
+      </Card>
 
-        <SmallTitle text={`Miuix 图标（${filtered.length}）`} style={{ paddingLeft: 16 }} />
-        <Card insidePadding={12} style={{ marginBottom: 16 }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-              gap: 8,
-            }}
-          >
-            {filtered.map((name) => {
-              const Icon = MiuixIcons[name];
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  className="miuix-pressable"
-                  onClick={() => copyIcon(name)}
-                  style={{
-                    border: 0,
-                    background: 'var(--miuix-surface)',
-                    borderRadius: 14,
-                    padding: '14px 6px 10px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 8,
-                    color: 'var(--miuix-on-surface)',
-                  }}
-                >
-                  <Icon size={24} />
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: 'var(--miuix-on-surface-variant-summary)',
-                      maxWidth: '100%',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </Card>
+      <div style={{ marginBottom: 12 }}>
+        <SearchBar
+          query={query}
+          onQueryChange={setQuery}
+          placeholder="搜索 Miuix 图标"
+        />
       </div>
+
+      {groups.map(([letter, names]) => (
+        <React.Fragment key={letter}>
+          <SmallTitle text={letter} style={{ paddingLeft: 16 }} />
+          <Card insidePadding={10} style={{ marginBottom: 12 }}>
+            <div className="demo-icon-grid">
+              {names.map((name) => {
+                const Icon = MiuixIcons[name];
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    className="demo-icon-tile miuix-pressable"
+                    aria-label={`复制 ${name} 图标`}
+                    onClick={() => copyIcon(name)}
+                    title={`复制 <MiuixIcons.${name} />`}
+                  >
+                    <Icon size={previewSize} />
+                    <span>{name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </Card>
+        </React.Fragment>
+      ))}
+
+      {groups.length === 0 && (
+        <p style={{ textAlign: 'center', color: 'var(--miuix-on-surface-variant-summary)' }}>
+          没有找到匹配的图标
+        </p>
+      )}
+    </div>
   );
 };

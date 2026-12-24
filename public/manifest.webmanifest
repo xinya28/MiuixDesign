@@ -1,7 +1,7 @@
 {
   "name": "MiuixDesign",
   "short_name": "MiuixDesign",
-  "description": "Miuix 风格 HTML 界面展示，包含组件、主题、图标与 OOBE 开屏引导。",
+  "description": "Miuix 风格 HTML 界面展示，包含组件、主题、图标、HyperCeiler 风格 OOBE 与关于信息页。",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F7F7F7",

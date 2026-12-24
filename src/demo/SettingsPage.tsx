@@ -1,18 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowPreference,
-  Button,
   Card,
   ColorPicker,
   DropdownPreference,
   HorizontalDivider,
   InfoIcon,
   type MiuixColorMode,
-  OverlayDialog,
   SmallTitle,
   SparklesIcon,
   SwitchPreference,
-  TopAppBar,
   useMiuixTheme,
 } from '../miuix';
 
@@ -24,14 +21,13 @@ export interface DemoSettings {
   navDisplayMode: 'iconAndText' | 'iconOnly' | 'iconWithSelectedLabel';
   showFloatingToolbar: boolean;
   showFloatingActionButton: boolean;
-  phoneFrameMode: boolean;
-  showStatusBar: boolean;
 }
 
 export interface SettingsPageProps {
   settings: DemoSettings;
   onUpdateSettings: (patch: Partial<DemoSettings>) => void;
   onReplayOnboarding: () => void;
+  onOpenAbout: () => void;
 }
 
 const COLOR_MODES: { mode: MiuixColorMode; label: string }[] = [
@@ -51,14 +47,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   settings,
   onUpdateSettings,
   onReplayOnboarding,
+  onOpenAbout,
 }) => {
   const { colorMode, setColorMode, seedColor, setSeedColor } = useMiuixTheme();
-  const [aboutOpen, setAboutOpen] = useState(false);
 
-  const colorModeIdx = Math.max(
-    0,
-    COLOR_MODES.findIndex((m) => m.mode === colorMode),
-  );
+  const colorModeIdx = Math.max(0, COLOR_MODES.findIndex((m) => m.mode === colorMode));
   const navModeIdx = Math.max(
     0,
     NAV_DISPLAY_MODES.findIndex((m) => m.value === settings.navDisplayMode),
@@ -67,11 +60,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   return (
     <>
       <div style={{ padding: '0 12px' }}>
-        <SmallTitle text="主题" style={{ paddingLeft: 16 }} />
-        <Card style={{ marginBottom: 12 }}>
+        <Card style={{ marginTop: 16, marginBottom: 12 }}>
           <DropdownPreference
-            title="颜色模式"
-            summary="在浅色、深色与莫奈动态色板之间切换"
+            title="主题设置"
+            summary={COLOR_MODES[colorModeIdx].label}
             items={COLOR_MODES.map((m) => m.label)}
             selectedIndex={colorModeIdx}
             onSelectedIndexChange={(idx) => setColorMode(COLOR_MODES[idx].mode)}
@@ -95,7 +87,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           />
           <HorizontalDivider style={{ margin: '0 16px', width: 'auto' }} />
           <SwitchPreference
-            title="显示底部导航栏"
+            title="显示导航栏"
             checked={settings.showNavigationBar}
             onCheckedChange={(v) => onUpdateSettings({ showNavigationBar: v })}
           />
@@ -103,8 +95,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <>
               <HorizontalDivider style={{ margin: '0 16px', width: 'auto' }} />
               <SwitchPreference
-                title="启用悬浮导航栏"
-                summary="HyperOS 半透明玻璃胶囊"
+                title="悬浮导航栏"
+                summary="使用玻璃背景与悬浮胶囊"
                 checked={settings.useFloatingNavigationBar}
                 onCheckedChange={(v) => onUpdateSettings({ useFloatingNavigationBar: v })}
               />
@@ -139,55 +131,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           />
         </Card>
 
-        <SmallTitle text="预览画框" style={{ paddingLeft: 16 }} />
-        <Card style={{ marginBottom: 12 }}>
-          <SwitchPreference
-            title="手机画框模式"
-            summary="在桌面上显示移动端视口外框"
-            checked={settings.phoneFrameMode}
-            onCheckedChange={(v) => onUpdateSettings({ phoneFrameMode: v })}
-          />
-          {settings.phoneFrameMode && (
-            <>
-              <HorizontalDivider style={{ margin: '0 16px', width: 'auto' }} />
-              <SwitchPreference
-                title="显示 Android 状态栏"
-                checked={settings.showStatusBar}
-                onCheckedChange={(v) => onUpdateSettings({ showStatusBar: v })}
-              />
-            </>
-          )}
-        </Card>
-
         <SmallTitle text="其他" style={{ paddingLeft: 16 }} />
         <Card style={{ marginBottom: 16 }}>
           <ArrowPreference
-            title="重新体验开屏引导"
-            summary="重播开屏动画，并再次走完 OOBE 流程"
+            title="重新体验启动引导"
+            summary="从 HyperCeiler 风格的流光欢迎页开始"
             startAction={<SparklesIcon size={20} color="var(--miuix-primary)" />}
             onClick={onReplayOnboarding}
           />
           <HorizontalDivider style={{ margin: '0 16px', width: 'auto' }} />
           <ArrowPreference
             title="关于 MiuixDesign"
-            summary="基于 compose-miuix-ui/miuix 与 miuix-react 的 Web 展示"
+            summary="参考 Miuix 官方演示与 HyperCeiler OOBE 的界面展示"
             startAction={<InfoIcon size={20} color="var(--miuix-primary)" />}
-            onClick={() => setAboutOpen(true)}
+            onClick={onOpenAbout}
           />
         </Card>
       </div>
 
-      <OverlayDialog
-        open={aboutOpen}
-        onDismiss={() => setAboutOpen(false)}
-        title="MiuixDesign"
-        summary="基于 FireGuo1145/miuix-react 与 compose-miuix-ui/miuix 的界面展示，新增中文文案与 OOBE 开屏引导。"
-        actions={
-          <Button variant="primary" fullWidth onClick={() => setAboutOpen(false)}>
-            关闭
-          </Button>
-        }
-      />
     </>
   );
 };

@@ -224,7 +224,7 @@ export const HomePage: React.FC = () => {
           <SmallTitle text="基础组件" style={{ paddingLeft: 16 }} />
           <Card style={{ marginBottom: 12 }}>
             <BasicComponent
-              startAction={<span style={{ fontSize: 15 }}>起始</span>}
+              startAction={<span style={{ fontSize: 13 }}>起始</span>}
               title="标题"
               summary="摘要"
               endActions={
@@ -237,7 +237,7 @@ export const HomePage: React.FC = () => {
             />
             <HorizontalDivider style={{ margin: '0 16px', width: 'auto' }} />
             <BasicComponent
-              startAction={<span style={{ fontSize: 15 }}>起始</span>}
+              startAction={<span style={{ fontSize: 13 }}>起始</span>}
               title="标题"
               summary="摘要（已禁用）"
               endActions={
@@ -286,23 +286,6 @@ export const HomePage: React.FC = () => {
             </div>
           </Card>
 
-          {/* RadioButton */}
-          <SmallTitle text="单选按钮" style={{ paddingLeft: 16 }} />
-          <Card insidePadding="14px 16px" style={{ marginBottom: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              {[0, 1, 2].map((idx) => (
-                <RadioButton
-                  key={idx}
-                  selected={radioVal === idx}
-                  onClick={() => setRadioVal(idx)}
-                  ariaLabel={`单选按钮 ${idx + 1}`}
-                />
-              ))}
-              <RadioButton selected={false} disabled ariaLabel="已禁用的未选中单选按钮" />
-              <RadioButton selected={true} disabled ariaLabel="已禁用的已选中单选按钮" />
-            </div>
-          </Card>
-
           {/* Button */}
           <SmallTitle text="按钮" style={{ paddingLeft: 16 }} />
           <div style={{ display: 'flex', gap: 12, marginBottom: 10 }}>
@@ -334,24 +317,15 @@ export const HomePage: React.FC = () => {
               selectedTabIndex={tab1}
               onTabSelected={setTab1}
             />
-            <div
-              style={{
-                marginTop: 10,
-                padding: 14,
-                borderRadius: 12,
-                background: 'var(--miuix-surface)',
-                fontSize: 14,
-                color: 'var(--miuix-on-surface-variant-summary)',
-              }}
-            >
-              标签 {tab1 + 1} 的内容
-            </div>
             <div style={{ marginTop: 12 }}>
               <TabRowWithContour
-                tabs={['概览', '规格', '评价']}
+                tabs={['概览', '参数', '规格', '评价', '推荐', '更多']}
                 selectedTabIndex={tab2}
                 onTabSelected={setTab2}
               />
+            </div>
+            <div style={{ marginTop: 12, padding: '2px 8px 4px', fontSize: 15, color: 'var(--miuix-on-surface)' }}>
+              标签 {tab1 + 1} 的内容
             </div>
           </Card>
 
@@ -422,6 +396,23 @@ export const HomePage: React.FC = () => {
             />
           </Card>
 
+          {/* RadioButton */}
+          <SmallTitle text="单选按钮" style={{ paddingLeft: 16 }} />
+          <Card insidePadding="14px 16px" style={{ marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              {[0, 1, 2].map((idx) => (
+                <RadioButton
+                  key={idx}
+                  selected={radioVal === idx}
+                  onClick={() => setRadioVal(idx)}
+                  ariaLabel={`单选按钮 ${idx + 1}`}
+                />
+              ))}
+              <RadioButton selected={false} disabled ariaLabel="已禁用的未选中单选按钮" />
+              <RadioButton selected={true} disabled ariaLabel="已禁用的已选中单选按钮" />
+            </div>
+          </Card>
+
           {/* ProgressIndicator, Badge & NumberPicker */}
           <SmallTitle text="进度、徽标与数字选择器" style={{ paddingLeft: 16 }} />
           <Card insidePadding={16} style={{ marginBottom: 12, display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -453,6 +444,7 @@ export const HomePage: React.FC = () => {
           </Card>
 
           {/* miuix-preference */}
+          <span id="home-preferences" className="demo-anchor" aria-hidden="true" />
           <SmallTitle text="Miuix 偏好项" style={{ paddingLeft: 16 }} />
           <Card style={{ marginBottom: 12 }}>
             <SwitchPreference
@@ -542,6 +534,7 @@ export const HomePage: React.FC = () => {
           </Card>
 
           {/* Glass showcase */}
+          <span id="home-glass" className="demo-anchor" aria-hidden="true" />
           <SmallTitle text="Miuix 玻璃表面" style={{ paddingLeft: 16 }} />
           <div
             style={{
