@@ -1,16 +1,12 @@
-# Dependencies
-node_modules/
-
-# Build outputs (site/ is committed because it is the GitHub Pages artifact)
-dist/
-dist-lib/
-*.tsbuildinfo
-
-# Test and editor artifacts
-tests/artifacts/
-.DS_Store
-Thumbs.db
-.vscode/
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
 .idea/
-*.local
-*.log
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab

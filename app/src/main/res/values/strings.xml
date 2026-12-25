@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiuixDesign</string>
+
+    <!-- Splash -->
+    <string name="splash_brand_mark_description">MiuixDesign 品牌标记</string>
+    <string name="splash_wordmark">MiuixDesign</string>
+    <string name="splash_tagline">看见 Miuix 的样子</string>
+    <string name="splash_continue_description">继续</string>
+
+    <!-- Onboarding chrome -->
+    <string name="onboarding_back_description">返回上一步</string>
+    <string name="onboarding_skip">跳过引导</string>
+    <string name="onboarding_progress">%1$d / %2$d</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_agree_continue">同意并继续</string>
+    <string name="onboarding_previous">上一步</string>
+    <string name="onboarding_enter">进入展示</string>
+
+    <!-- Step 1: appearance -->
+    <string name="appearance_title">选择你的外观模式。</string>
+    <string name="appearance_body">选择会立即生效，并保存在这台设备上。</string>
+    <string name="theme_system_title">跟随系统</string>
+    <string name="theme_system_summary">跟随系统的浅色或深色外观。</string>
+    <string name="theme_light_title">浅色</string>
+    <string name="theme_light_summary">始终使用浅色外观。</string>
+    <string name="theme_dark_title">深色</string>
+    <string name="theme_dark_summary">始终使用深色外观。</string>
+
+    <!-- Step 2: privacy -->
+    <string name="privacy_title">明亮，但有边界。</string>
+    <string name="privacy_body">你的外观选择、动效偏好和引导状态只保存在这台设备上，不会上传到服务器。</string>
+    <string name="privacy_ack_title">我知道设置与引导状态仅保存在本设备</string>
+    <string name="privacy_ack_summary">勾选后才能继续。</string>
+    <string name="privacy_note">这些偏好保存在应用的本地存储中；本应用不会收集或上传它们。</string>
+
+    <!-- Step 3: preferences -->
+    <string name="preferences_title">让它更像你。</string>
+    <string name="preferences_body">调整引导与动效，选择会立即生效并保存在这台设备上。</string>
+    <string name="preference_reduce_motion_title">减弱动效</string>
+    <string name="preference_reduce_motion_summary">让启动流光保持静止，并关闭引导页面的过渡动画。</string>
+    <string name="preference_show_progress_title">显示引导进度</string>
+    <string name="preference_show_progress_summary">在引导顶部显示页码和进度条。</string>
+
+    <!-- Step 4: completion -->
+    <string name="completion_title">一切就绪。</string>
+    <string name="completion_body">你的偏好已保存，可以进入展示。之后也可以在主界面重播引导。</string>
+    <string name="completion_appearance_label">外观模式</string>
+    <string name="completion_privacy_label">隐私与本地数据</string>
+    <string name="completion_privacy_value">已确认 · 仅保存在本设备</string>
+    <string name="completion_version_label">版本</string>
+    <string name="completion_version_value">v%1$s</string>
+
+    <!-- Main navigation -->
+    <string name="nav_showcase">展示</string>
+    <string name="nav_icons">图标</string>
+    <string name="nav_colors">颜色</string>
+    <string name="nav_about">关于</string>
+
+    <!-- Showcase tabs -->
+    <string name="showcase_tab_basic">基础控件</string>
+    <string name="showcase_tab_preferences">偏好组件</string>
+    <string name="showcase_tab_feedback">反馈与浮层</string>
+
+    <!-- Showcase: basic controls -->
+    <string name="showcase_section_buttons">按钮与操作</string>
+    <string name="showcase_button_primary">主按钮</string>
+    <string name="showcase_button_text">文字按钮</string>
+    <string name="showcase_icon_button_desc">收藏</string>
+    <string name="showcase_icon_button_count">图标按钮点击：%1$d</string>
+    <string name="showcase_button_clicked">已点击主按钮</string>
+    <string name="showcase_button_text_clicked">已点击文字按钮</string>
+    <string name="showcase_section_toggles">开关与复选</string>
+    <string name="showcase_switch_title">Switch 开关</string>
+    <string name="showcase_switch_on">当前状态：已开启</string>
+    <string name="showcase_switch_off">当前状态：已关闭</string>
+    <string name="showcase_checkbox_title">Checkbox 复选框</string>
+    <string name="showcase_checkbox_on">当前状态：已勾选</string>
+    <string name="showcase_checkbox_off">当前状态：未勾选</string>
+    <string name="showcase_section_slider">滑块与进度</string>
+    <string name="showcase_slider_progress">当前进度：%1$d%%</string>
+    <string name="showcase_section_textfield">文本输入</string>
+    <string name="showcase_textfield_label">输入昵称</string>
+    <string name="showcase_textfield_summary">当前输入：%1$s</string>
+    <string name="showcase_textfield_empty">（空）</string>
+    <string name="showcase_section_badge">徽标</string>
+    <string name="showcase_badge_description">收藏（3 条未读）</string>
+    <string name="showcase_badge_summary">BadgedBox：未读数量 3</string>
+    <string name="showcase_badge_count">3</string>
+
+    <!-- Showcase: preferences -->
+    <string name="pref_section_switches">开关与复选偏好</string>
+    <string name="pref_switch_title">SwitchPreference</string>
+    <string name="pref_switch_summary">开关状态会在页面切换后保留</string>
+    <string name="pref_checkbox_title">CheckboxPreference</string>
+    <string name="pref_checkbox_summary">勾选状态由你决定</string>
+    <string name="pref_radio_section">单选偏好</string>
+    <string name="pref_radio_a">选项 A</string>
+    <string name="pref_radio_b">选项 B</string>
+    <string name="pref_radio_c">选项 C</string>
+    <string name="pref_slider_section">滑块偏好</string>
+    <string name="pref_slider_title">SliderPreference</string>
+    <string name="pref_slider_summary">拖动调整偏好值</string>
+    <string name="pref_slider_value">%1$d%%</string>
+
+    <!-- Showcase: feedback and overlays -->
+    <string name="feedback_section_dialog">对话框</string>
+    <string name="feedback_dialog_title">OverlayDialog</string>
+    <string name="feedback_dialog_summary">这是由官方 OverlayDialog 呈现的对话框，可在 Scaffold 内关闭。</string>
+    <string name="feedback_dialog_open">打开对话框</string>
+    <string name="feedback_dialog_close">关闭</string>
+    <string name="feedback_section_snackbar">Snackbar</string>
+    <string name="feedback_snackbar_summary">点击按钮在底部显示官方 Miuix Snackbar。</string>
+    <string name="feedback_snackbar_action">显示 Snackbar</string>
+    <string name="feedback_snackbar_message">这是一条 Miuix Snackbar</string>
+    <string name="feedback_section_progress">进度反馈</string>
+    <string name="feedback_indeterminate_label">不确定进度：正在加载…</string>
+
+    <!-- Icon gallery -->
+    <string name="icons_page_summary">来自 miuix-icons 0.9.4 的官方图标（Basic 与 Extended）。</string>
+
+    <!-- Colors page -->
+    <string name="colors_section_mode">外观模式</string>
+    <string name="colors_section_palette">主题色板</string>
+    <string name="colors_section_palette_summary">以下颜色来自当前 MiuixTheme.colorScheme。</string>
+    <string name="colors_section_preferences">界面偏好</string>
+    <string name="colors_section_preferences_summary">控制动效与引导进度，更改会立即保存。</string>
+    <string name="color_primary">primary</string>
+    <string name="color_on_primary">onPrimary</string>
+    <string name="color_secondary">secondary</string>
+    <string name="color_primary_variant">primaryVariant</string>
+    <string name="color_primary_container">primaryContainer</string>
+    <string name="color_secondary_container">secondaryContainer</string>
+    <string name="color_tertiary_container">tertiaryContainer</string>
+    <string name="color_background">background</string>
+    <string name="color_surface">surface</string>
+    <string name="color_surface_variant">surfaceVariant</string>
+    <string name="color_surface_container">surfaceContainer</string>
+    <string name="color_error">error</string>
+    <string name="color_on_error">onError</string>
+    <string name="color_outline">outline</string>
+    <string name="color_on_surface">onSurface</string>
+    <string name="color_on_background">onBackground</string>
+
+    <!-- About page -->
+    <string name="about_brand_icon_desc">MiuixDesign 图标</string>
+    <string name="about_version_format">v%1$s (%2$d)</string>
+    <string name="about_tagline">基于 compose-miuix-ui 的 Android 启动引导与组件展示应用</string>
+    <string name="about_section_project">项目来源</string>
+    <string name="about_source_title">源代码</string>
+    <string name="about_source_summary">github.com/xinya28/MiuixDesign</string>
+    <string name="about_issue_title">问题反馈</string>
+    <string name="about_issue_summary">github.com/xinya28/MiuixDesign/issues</string>
+    <string name="about_section_upstream">上游项目</string>
+    <string name="about_upstream_title">compose-miuix-ui/miuix</string>
+    <string name="about_upstream_summary">锁定 UI 版本 0.9.4 · Apache-2.0</string>
+    <string name="about_docs_title">组件文档</string>
+    <string name="about_docs_summary">0.9.4 官方中文组件文档</string>
+    <string name="about_section_legal">开源与声明</string>
+    <string name="about_license_title">开源许可证</string>
+    <string name="about_license_summary">MIT License</string>
+    <string name="about_notices_title">第三方组件与声明</string>
+    <string name="about_notices_summary">Miuix 0.9.4 · Kotlin · AndroidX · Jetpack Compose</string>
+    <string name="about_section_guide">启动引导</string>
+    <string name="about_replay_title">重播启动引导</string>
+    <string name="about_replay_summary">重新体验启动流光与四步引导</string>
+    <string name="about_dialog_close">关闭</string>
+    <string name="about_link_failed">无法打开链接，请稍后重试。</string>
+    <string name="about_license_dialog_title">开源许可证</string>
+    <string name="about_license_dialog_summary">MiuixDesign 以 MIT License 发布。</string>
+    <string name="about_license_copyright">Copyright © 2026 xinya28</string>
+    <string name="about_license_body">MIT 许可证允许在保留版权与许可声明的前提下使用、复制、修改、合并、发布、分发、再许可和/或销售本软件的副本。</string>
+    <string name="about_license_full">完整许可文本请查看仓库根目录的 LICENSE 文件。</string>
+    <string name="about_notices_dialog_title">第三方组件与声明</string>
+    <string name="about_notices_dialog_summary">MiuixDesign 建立在以下开源项目之上。</string>
+    <string name="about_notices_miuix_title">Miuix UI · 0.9.4</string>
+    <string name="about_notices_miuix_body">UI 组件、主题、图标与 Preference 来自 compose-miuix-ui/miuix，锁定版本 0.9.4，以 Apache License 2.0 授权。</string>
+    <string name="about_notices_icons_title">图标</string>
+    <string name="about_notices_icons_body">锁定版本 0.9.4 使用官方 miuix-icons；miuix-icons-symbol 在 0.9.4 未发布，因此本应用未使用该组件包，也未引用任何 0.9.5 预发布版本。</string>
+    <string name="about_notices_deps_title">构建依赖</string>
+    <string name="about_notices_deps_body">Kotlin、AndroidX 与 Jetpack Compose 等构建依赖分别遵循其各自的开源许可证。</string>
+    <string name="about_notices_inspiration_title">启动画面观感</string>
+    <string name="about_notices_inspiration_body">启动画面的观感参考 HyperCeiler；仅作视觉参考，未复制其 AGPL 源码或 shader。</string>
+    <string name="about_notices_more_title">更多信息</string>
+    <string name="about_notices_more_body">其余依赖与许可详情见仓库的 THIRD_PARTY_NOTICES.md。</string>
+</resources>

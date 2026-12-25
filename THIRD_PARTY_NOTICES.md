@@ -1,48 +1,59 @@
-# Third-party notices / 上游来源与授权
+# 第三方组件与声明
 
-## 1. miuix-react — direct React source base
+本文件适用于 **MiuixDesign 0.1.0（versionCode 1）**。
 
-- Repository: https://github.com/FireGuo1145/miuix-react
-- Commit copied: `559d646097804a074c1c8baf18fd5de8e5f7c58e` (2026-12-08, "feat: initial Miuix React component library and Vite demo").
-- License status at the time of copying: GitHub API reported no license, there was no `LICENSE` file in the repository tree, and `package.json` had no `license` field. Its README describes the project as a React + TypeScript recreation of Miuix.
-- Included here: the `src/miuix` component/theme/icon implementation and the base of the five `src/demo` pages. We changed the demo shell and pages, fixed theme/button-color bugs, added the OOBE and About pages, localised the interface and changed the build output.
-- This use follows the task owner's explicit instruction to directly reuse an existing repository and modify it. The upstream code remains the property of its original author; this project does not claim copyright over those portions. Anyone redistributing the repository publicly or commercially should confirm the upstream license with FireGuo1145 or replace the copied portions.
+本项目的原创代码与文档以 [MIT License](LICENSE) 发布。下列第三方组件、资源和依赖 **不纳入本项目的 MIT 许可**，而分别适用其发布元数据或随附许可文件中的条款；本文件不改变任何上游许可。
 
-## 2. Miuix official repository — UI and About-page reference (Apache-2.0)
+## Miuix UI 0.9.4
 
-- Repository: https://github.com/compose-miuix-ui/miuix
-- License: Apache License 2.0.
-- Inspected commit: `7073c7f327e3cbc220f137ab2691fdcd34d76538` (2026-12-22).
-- Live demo used for visual comparison: https://compose-miuix-ui.github.io/miuix-wasmJs/ (its deployment workflow builds `:example:web:wasmJsBrowserDistribution`).
-- What was used: `example/shared` / `example/web` source and rendered pages were inspected to align the app shell (responsive rail, top app bar, navigation), Home, Icon, Color, TextStyle, Settings and the `AboutPage.kt` hero/glass-card layout. The permissive licence also covers the Miuix design/component ideas recreated in the React port. No Kotlin source, compiled Wasm bundle or Miuix brand artwork is bundled in this repository.
-- The original miuix-react port already reproduces Miuix colours/components; its license status is separate and is described above.
+本项目直接声明以下 `top.yukonga.miuix.kmp` 模块，全部锁定为 **0.9.4**：
 
-## 3. HyperCeiler — startup OOBE visual reference (AGPL-3.0)
+| Maven 坐标 | 用途 |
+|-------------|------|
+| `top.yukonga.miuix.kmp:miuix-ui:0.9.4` | 基础 UI 组件与主题（`MiuixTheme`、`ThemeController`、`Scaffold`、`TopAppBar`、`NavigationBar`、`TabRow`、`Card`、`Button`、`Text`、`Badge`、`OverlayDialog` 等） |
+| `top.yukonga.miuix.kmp:miuix-preference:0.9.4` | Preference 组件（`SwitchPreference`、`CheckboxPreference`、`RadioButtonPreference`、`SliderPreference`、`ArrowPreference` 等） |
+| `top.yukonga.miuix.kmp:miuix-icons:0.9.4` | 官方图标（`MiuixIcons` 及 basic / extended 图标） |
 
-- Repository: https://github.com/ReChronoRain/HyperCeiler
-- License: GNU Affero General Public License v3.0.
-- Inspected commit: `a4c8ccd1deea40d1c783695dd863a1f8616d5d73` (2026-12-17).
-- What was inspected: `library/provision/.../StartupFragment.java`, `StartupState.java`, `GlowPainter.java`, `GlowController.java`, `AnimHelper.java`, `provision_startup_layout.xml`, drawables/logo vectors, `values/colors.xml`, `dimens.xml`, `glow.glsl` and Chinese strings.
-- What was used: the full-screen welcome composition (weighted vertical layout, 90dp mark above the wordmark, 70dp circular next button at the bottom), overall palette family from the shader parameters, entrance timing (≈0.06s fade, 1.14s logo scale, 1.34s + 450ms next-button reveal) and the principle of an animated halo over flowing colour.
-- No HyperCeiler code, shader source, images, logo artwork or strings are copied into this repository. The web welcome layer uses our own mark/name, a dependency-free Canvas-2D glow (written for this project), our own CSS animations and MiuixDesign copy. The visual reference is described here to keep the boundary explicit; if someone later copies HyperCeiler code or assets, the AGPL-3.0 obligations would need to be evaluated for the combined work.
+运行时解析还会引入同一 0.9.4 版本的传递模块 `miuix-core`、`miuix-squircle`、`miuix-shader`（以及对应的 `-android` 变体）。上述模块在 Gradle 缓存中的 POM 许可元数据声明 **The Apache Software License, Version 2.0**。
 
-## 4. InstallerX-Revived — About information architecture reference (GPL-3.0)
+- 上游源码固定 tag：<https://github.com/compose-miuix-ui/miuix/tree/0.9.4>
+- 上游许可证固定 tag：<https://github.com/compose-miuix-ui/miuix/blob/0.9.4/LICENSE>
+- 官方 0.9.4 示例：<https://github.com/compose-miuix-ui/miuix/tree/0.9.4/example>
+- 本项目保存的许可全文：[licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)（取自 0.9.4 tag 的 `LICENSE`；11,358 字节，SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`）。
 
-- Repository: https://github.com/wxxsfxyzm/InstallerX-Revived
-- License: GNU General Public License v3.0.
-- Inspected commit: `4c51e23f168384750a591a14038b8961268db32f` (2026-12-15).
-- What was inspected: `MiuixAboutPage.kt` and `AboutState.kt` for the About page structure: prominent app mark/name/version, scroll-collapsing header, source/license/update information rows.
-- What was used: only that arrangement and interaction idea. The implemented React About page is based on the Miuix official `AboutPage.kt` layout and uses components from this repository's miuix-react base. No InstallerX Java/Kotlin source, drawable or text asset is included.
+### 版本锁定与未使用组件
 
-## 5. Other design references
+- Miuix 依赖全部精确锁定为 **0.9.4**；未引入任何 0.9.5 beta / rc 预发布版本。
+- **`miuix-icons-symbol` 在 0.9.4 不存在**，本项目未引入该 artifact，也未使用 0.9.5 的图标 API 替代。
+- 本项目的 UI 使用 0.9.4 实际存在的官方组件；例如浮层使用 `OverlayDialog`，没有调用 0.9.5 才出现的 `SuperDialog`。
 
-- AndroidX / Jetpack Compose, AndroidLiquidGlass, KernelSU and other sources from the original brief were researched earlier for component/animation principles and future native examples. They are not bundled in the current HTML site.
+## 官方示例 Launcher 图标
 
-## 6. Original additions in this repository
+- 文件：`ic_launcher.png`（720×720 PNG，39,870 字节），**按原字节复用**并复制到 `app/src/main/res/mipmap-xxxhdpi/ic_launcher.png`（SHA-256 `81322b1fc2d1390eb2288e622aa539b36b573c6b352d8553c405eb23f7acd402`）。
+- 来源：compose-miuix-ui/miuix 0.9.4 官方 example 的共享资源图标：
+  <https://github.com/compose-miuix-ui/miuix/blob/0.9.4/example/shared/src/commonMain/composeResources/drawable/ic_launcher.png>
+  （同一 0.9.4 tag 的 `example/android/src/main/res/mipmap/ic_launcher.png` 经核对为相同字节与 SHA-256）。
+- 许可：上游项目 **Apache License 2.0**；全文见 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) 或 <https://github.com/compose-miuix-ui/miuix/blob/0.9.4/LICENSE>。
+- 说明：该图标未经过重绘或修改，没有手写矢量 path。官方 PNG 为全不透明 720×720 图像，`app/lint.xml` 仅针对该单文件忽略 lint 的 `IconLauncherShape` 全幅图标设计提示，并已注明原因。
 
-- The responsive React shell in `src/demo/App.tsx` and `demo.css`, the revised Home/Icon/Color/TextStyle/Settings layouts, `src/demo/AboutPage.tsx` + `about.css`, the Canvas welcome layer and four-step OOBE in `Onboarding.tsx` + `onboarding.css`, Chinese copy changes, tests, capture script, documentation and build configuration are original additions by xinya28, offered under the MIT License in `LICENSE` except for upstream code described above.
+## Kotlin、AndroidX、Jetpack Compose 与 Compose Multiplatform
 
-## 7. Practical redistribution note
+本项目使用 Kotlin 2.4.20（Kotlin Gradle 插件与 Compose 编译器插件）及 Android Gradle Plugin 9.4.1 构建。运行时直接或传递使用的主要组件，经 Gradle 缓存 POM 许可元数据核对如下：
 
-- The site dependencies (React, React DOM, Vite, TypeScript and Playwright Core for tests) are separately licensed packages from npm and are not vendored into `site/` except the compiled React runtime.
-- The miuix-react base has no confirmed upstream licence. Before publishing a new public distribution, confirm that point with its author or replace that portion. The AGPL/GPL projects in sections 3–4 were inspected only as visual/layout references; no code from them is bundled.
+- **Kotlin stdlib 2.4.20**（解析版本）— Apache-2.0。
+- **AndroidX Activity Compose 1.13.0** — Apache-2.0（POM 许可名："The Apache Software License, Version 2.0"）。
+- **Jetpack Compose 1.12.0 组件** — 包括 `androidx.compose.runtime:runtime:1.12.0`、`androidx.compose.foundation:foundation:1.12.0`、`androidx.compose.animation:animation:1.12.0`、`androidx.compose.ui:ui:1.12.0` 及其 `-android` 变体；POM 声明 Apache-2.0。
+- **Compose Multiplatform 1.12.0 组件** — 例如 `org.jetbrains.compose.runtime:runtime:1.12.0`、`org.jetbrains.compose.foundation:foundation:1.12.0`、`org.jetbrains.compose.ui:ui:1.12.0` 等；POM 声明 Apache-2.0。
+- **其他 AndroidX 传递组件** — 例如 Lifecycle（如 `androidx.lifecycle:lifecycle-runtime-compose:2.9.4`）、SavedState、NavigationEvent 等，缓存 POM 同样声明 Apache-2.0。
+
+以上未逐一列出的其他传递依赖，其许可分别以其发布元数据（POM / Gradle module）与随附许可文件为准。构建工具链（Gradle 9.7.1、Android Gradle Plugin 9.4.1 等）的许可亦以其各自发布元数据为准。本项目未修改上述第三方组件的许可，也不将任何第三方的代码或资产重新许可为 MIT。
+
+## 视觉参考说明
+
+OOBE 启动画面的观感参考了 HyperCeiler。该参考仅用于视觉方向；**没有复制 HyperCeiler 的 AGPL 源码或 shader，也没有将 HyperCeiler 加入本项目依赖**。当前应用内的桃粉/紫暖色流光由本项目原创的 Canvas / Brush 渐变与径向光雾绘制（实现见 `app/src/main/java/com/xinya28/miuixdesign/ui/onboarding/FlowingAuroraBackground.kt`）。
+
+## 许可全文索引
+
+- 本项目 MIT License：[LICENSE](LICENSE)
+- Apache License 2.0：[licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)
+- Miuix 0.9.4 上游许可证：<https://github.com/compose-miuix-ui/miuix/blob/0.9.4/LICENSE>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+        The official compose-miuix-ui 0.9.4 example launcher bitmap is 720x720 and fully
+        opaque. It is used verbatim as the app icon (see THIRD_PARTY_NOTICES.md in docs work),
+        so the advisory full-bleed shape warning is suppressed for this single file only.
+    -->
+    <issue id="IconLauncherShape">
+        <ignore path="src/main/res/mipmap-xxxhdpi/ic_launcher.png" />
+    </issue>
+</lint>

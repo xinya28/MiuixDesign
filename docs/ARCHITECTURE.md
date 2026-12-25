@@ -1,114 +1,167 @@
-# 架构说明
+# MiuixDesign 架构
 
-## 1. 底座与改动边界
+MiuixDesign 0.1.0（versionCode 1）是单模块 Android 应用，用 Miuix 0.9.4 提供一套可运行的启动引导与组件展示界面。本文记录当前实现的结构、状态与 UI 硬规则；运行结果与未验证范围见 [VERIFICATION.md](VERIFICATION.md)。
 
-当前仓库的 HTML 展示直接以 **FireGuo1145/miuix-react**（提交 `559d646097804a074c1c8baf18fd5de8e5f7c58e`）为 React 源码底座，技术栈为 React 19 + TypeScript 5.7 + Vite 6：
+## 1. 平台与构建边界
 
-- `src/miuix/` 保留上游的 Miuix React 实现，包括 `theme/`（语义色 token、文字样式、莫奈动态取色）、`basic/`（基础组件）、`extra/`（偏好项与浮层）、`icons/` 与 `styles/miuix.css`。
-- `src/demo/` 在原 Home / Icon / Color / TextStyle / Settings 五个页面上修改，并新增了 About 页与 OOBE。
-- 本轮按 **compose-miuix-ui/miuix**（提交 `7073c7f327e3cbc220f137ab2691fdcd34d76538`）的 `example/shared` 与 `example/web` 校准了 UI 外壳；对照的在线演示为 https://compose-miuix-ui.github.io/miuix-wasmJs/ 。
-- OOBE 欢迎页参考 **HyperCeiler**（提交 `a4c8ccd1deea40d1c783695dd863a1f8616d5d73`）的 StartupFragment、布局、动效时序与 shader 配色；关于信息页参考 Miuix 官方 `AboutPage.kt` 与 **InstallerX-Revived** 的 `MiuixAboutPage.kt` 信息结构（提交 `4c51e23f168384750a591a14038b8961268db32f`）。
-- 以上第三方来源的具体文件、许可证与“参考/复制”的边界见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+- namespace / applicationId：`com.xinya28.miuixdesign`；minSdk 24，compileSdk 37（minor API level 0），targetSdk 37，build-tools 37.0.0。
+- Gradle wrapper 9.7.1，Android Gradle Plugin 9.4.1，Kotlin 2.4.20（含 Compose 编译器插件），JVM 21。
+- 直接依赖：`androidx.activity:activity-compose:1.13.0`、`top.yukonga.miuix.kmp:miuix-ui:0.9.4`、`miuix-preference:0.9.4`、`miuix-icons:0.9.4`。Compose foundation / animation / UI 由 Miuix 传递提供，没有另加 UI 库。
+- 版本定义在 `gradle/libs.versions.toml`，`app/build.gradle.kts` 开启 `buildFeatures.buildConfig = true`。
 
-## 2. 构建链路
+## 2. 组合根与主题
 
-<pre><code>npm install
-npm run build      # tsc -b && vite build → site/
-npm run preview    # 本地预览 site/
-npm test           # 11 组 Playwright Core 端到端测试（自带临时静态服务器）
-npm run test:links # 检查 Markdown 本地链接
-npm run capture    # 重新生成 docs/screenshots</code></pre>
+`MainActivity` 是唯一 Activity：`enableEdgeToEdge()` 后在 `setContent` 中调用 `MiuixDesignApp()`，不持有业务状态。
 
-- `vite.config.ts`：`base: './'`，`build.outDir: 'site'`。相对 base 是 GitHub Pages 子路径部署所必需的。
-- `public/` 的 `favicon.svg`、`manifest.webmanifest`、`.nojekyll` 由 Vite 原样复制到 `site/`。
-- `site/` 是已提交的构建产物，Pages 静态托管它；源码在根目录 `src/`，不要直接手改 `site/`。
-- 站点运行时不加载外部字体、脚本或图片，Canvas 与 CSS 动效也全部本地实现。
+```text
+MainActivity
+  └─ MiuixDesignApp
+       ├─ AppPreferences（SharedPreferences 读取/写入）
+       ├─ AppState（会话状态与迁移）
+       ├─ ThemeController（按 state.themeMode 创建，root MiuixTheme 持有）
+       ├─ SystemBarAppearance（状态栏/导航栏图标深浅）
+       ├─ OnboardingFlow(state)   destination = Onboarding
+       └─ MainScreen(state, state::replayOnboarding)  destination = Home
+```
 
-## 3. 主界面外壳（本轮的 UI 校准）
+- 根节点始终是 `top.yukonga.miuix.kmp.theme.MiuixTheme(controller = themeController)`；所有页面与浮层都在其内部。
+- Miuix 0.9.4 的 `ThemeController.colorSchemeMode` 是只读属性，所以 `remember(state.themeMode)` 在模式改变时重建 controller；根 `MiuixTheme` 保持同一节点，整个界面共享当前 controller。
+- `ThemeMode.System / Light / Dark` 通过 `ui/theme/ThemeModeMapping.kt` 映射为 `ColorSchemeMode.System / Light / Dark`；该文件同时提供主题标题与摘要的 `@StringRes` 映射。
 
-`src/demo/App.tsx` 中的 `DemoShell` 管理：`tab`（0–4）、`settings`、`aboutOpen`、`onboarding` 由上层 `AppContent` 管理。
+### SystemBarAppearance
 
-- **宽屏判定**：与官方 `shouldShowSplitPane()` 同思路，`innerWidth >= 840`，或 `innerWidth >= 600` 且 `innerHeight / innerWidth < 1.2` 时显示桌面布局。监听 resize / orientationchange。
-- **桌面外壳**：`aside.demo-sidebar` 放在页面左侧；`>=1200px` 展开为 248px 侧栏，低于 1200px 收起为 80px 图标栏。背景为半透明 surface + 玻璃模糊 + 圆角 28px，内容选项由同一组 Miuix 图标/标签生成。侧栏底部另有“偏好设置”“玻璃”两个章节跳转。
-- **移动外壳**：不绘制手机边框、Android 状态栏或手势条；`Scaffold` 内用 Miuix `NavigationBar` 作为五项悬浮底部导航。`isWide` 时不渲染底部导航，而用侧栏的 `nav[aria-label="主导航"]`。
-- **顶部应用栏**：改用 Miuix `TopAppBar`。移动端使用可折叠的大标题（大标题 32px）；宽屏传 `small`，显示 19px 居中紧凑标题。设置页在宽屏下通过新增的 `compactWithSubtitle` 支持把 `v0.1.0 (1)` 放在标题下方。
-- **设置联动**：`DemoSettings` 只保留真正能作用于外壳的开关：`showTopAppBar`、`showNavigationBar`、`useFloatingNavigationBar`、`showNavigationBadge`、`navDisplayMode`、`showFloatingToolbar`、`showFloatingActionButton`。关闭“显示导航栏”会同时隐藏桌面侧栏或移动底部导航。
-- **关于路由**：`SettingsPage` 的“关于 MiuixDesign”触发 `setAboutOpen(true)`；`DemoShell` 在同一 `demo-screen-body` 内改渲染 `<AboutPage>`，保留侧栏选中“设置”，移动端隐藏主标签栏。点击其他主导航会关闭关于页。
-- 取消了旧版的 `demo-quick-controls`（右上“深色/全屏/重播引导”浮动按钮）与手机画框状态，主题通过设置中的下拉与 OOBE 外观步骤切换。
+`ui/MiuixDesignApp.kt` 内的私有 composable 用 `WindowCompat.getInsetsController(window, view)` 设置 `isAppearanceLightStatusBars` 与 `isAppearanceLightNavigationBars`：
 
-## 4. OOBE 欢迎页与四步引导
+- Splash 始终使用深色系统栏图标（其背景是固定的暖色流光）。
+- 其余界面按 `MiuixTheme.colorScheme.background.luminance() >= 0.5f` 决定深浅图标；API 29+ 设置 `window.isNavigationBarContrastEnforced = false`，使 Miuix 页面延伸到导航栏下方且颜色一致。
+- 这是对系统栏外观的适配，不是额外的 UI 控件库；`MainActivity.enableEdgeToEdge()` 与其配合。
 
-`src/demo/Onboarding.tsx` + `onboarding.css`：
+## 3. 数据层与状态机
 
-<pre><code>stage = 'startup' | 0 | 1 | 2 | 3
-startup → 0 外观 → 1 隐私与本地数据 → 2 偏好开关 → 3 一切就绪 → onComplete()</code></pre>
+### `data/AppPreferences.kt`
 
-### 4.1 startup（HyperCeiler 风格欢迎页）
+`AppPreferences` 是 SharedPreferences 的唯一访问层，文件名为 `miuix_design_preferences`，键、类型与默认值如下：
 
-- DOM 按 `hco-space-top (flex 30)` / 90px Logo / `hco-middle (flex 40)` / `hco-space-bottom (flex 20)` 排列，对应 HyperCeiler 的加权布局；Logo 与字标居中。
-- `StartupGlow` 是原创 Canvas-2D：渐变底 + 6 个移动的柔和径向色团（`source-over`），中心叠一层淡紫柔光保证白色字标可读；开场 1.2s 有一个从中心扩散并淡出的光环。混合逻辑按 30fps 限流，离开组件时 `cancelAnimationFrame` 并移除 resize 监听。
-- 白色 M 标志为内联 SVG；1.14s `hcoLogoIn` / 0.06s 延迟的 `hcoMarkIn` 与 HyperCeiler 的 0.5→0.95→1 缩放节奏近似；底部 70px 毛玻璃圆形箭头 1.34s 后 `hcoNextIn`（450ms）。
-- 欢迎页**不自动跳转**，需要点击“继续：开始设置”；系统 `prefers-reduced-motion: reduce` 时 Canvas 只画一次稳定态（time=2.8s，无光环），CSS 动画延迟归零/时长压到 0.01ms。
-- 视觉参考只取了构图、时长与颜色方向；不使用 HyperCeiler 的 AGPL 源码、GLSL、图片或商标。
+| Key | 类型 / 取值 | 默认值 | 说明 |
+|-----|--------------|--------|------|
+| `onboarding_completed` | Boolean | `false` | 首次进入 Onboarding；为 true 冷启动进入 Home。完成/跳过写 true；重播不清除。 |
+| `theme_mode` | String：`system` / `light` / `dark` | `system` | 映射到 `ThemeMode` 与 `ColorSchemeMode`；未知值回退 `System`。 |
+| `reduce_motion` | Boolean | `false` | 减弱动效：启动流光静止、OOBE 页面不播放过渡。 |
+| `show_step_progress` | Boolean | `true` | 控制 OOBE 顶部页码与 `LinearProgressIndicator` 的显示。 |
 
-### 4.2 四步引导
+写入使用 `SharedPreferences.edit()…apply()`，由 UI 状态迁移立即触发；主题选择与两个开关不等待完成页才保存。`privacyConfirmed` **不持久化**，只在当前会话内保持。
 
-- 第 1 步“外观”：浅色 / 深色真实调用 `useMiuixTheme().setColorMode`。
-- 第 2 步“隐私与本地数据”：`role="checkbox"` 的确认项；未确认时“同意并继续”为 disabled。文案说明主题与完成状态存入 localStorage。
-- 第 3 步“偏好设置”：3 个真实 `<Switch>`（触感反馈、更新提醒、减弱动效）。开关状态只作用于本次引导；第三项会添加 `ob-reduce-motion` 类压低本页过渡。
-- 完成：`completeOnboarding()` 写入 `miuixdesign:onboarded = '1'` 并卸载 OOBE；颜色模式由 `App.onColorModeChange` 写入 `miuixdesign:color-mode`。
-- 第 1–3 步右上角可关闭并跳过；第 1 步“上一步”返回欢迎页。设置页的“重新体验启动引导”会设 `showOnboarding = true` 重播整套流程。界面为简体中文，按钮/首页/设置均无横向溢出。
+### `ui/AppState.kt`
 
-## 5. 关于信息页
+- `AppDestination`：`Onboarding` / `Home`。初始 destination 由 `preferences.onboardingCompleted` 决定；`AppState` 创建时 `onboardingStage` 总是从 `Splash` 开始。
+- `OnboardingStage`：`Splash` 或 `Step(index)`，`index` 允许 0..3（`STEP_COUNT=4`，`LAST_STEP=3`，`PRIVACY_STEP=1`）。
+- 持久字段镜像：`themeMode`、`reduceMotion`、`showStepProgress`（初始从 preferences 读取）；`selectTheme`、`changeReduceMotion`、`changeShowStepProgress` 同时更新 Compose 状态和 preferences（值未变时直接返回）。
+- `continueFromSplash()`：仅 Splash → `Step(0)`。
+- `nextStep()`：仅在 Step 且 `index < LAST_STEP` 时前进；位于 `PRIVACY_STEP` 时若 `privacyConfirmed=false` 直接返回。
+- `previousStep()`：Step(0) → Splash；其他 Step 减一；Splash 返回 false。
+- `finishOnboarding()`（由 `skip()` 与 `enterHome()` 调用）：写入 `onboarding_completed=true`，destination=Home，stage=Splash，清 `privacyConfirmed`。
+- `replayOnboarding()`：stage=Splash、privacyConfirmed=false、destination=Onboarding，**不修改 onboarding_completed 与主题/开关偏好**；因此重播中途被杀，下一次冷启动仍按已完成进入 Home。
 
-`src/demo/AboutPage.tsx` + `about.css`：
+`@Stable class AppState` 用 `mutableStateOf` 持有以上状态；权限/确认与当前步骤是会话级瞬时值，旋转或进程重建时未持久化的部分会回到初始值（已完成状态仍由 preferences 保留）。
 
-- 外层 `section.about-page` 包含：全尺寸 `.about-bg` 渐变背景、绝对定位 `.about-topbar`、独立滚动容器 `.about-scroll`。
-- 头部参照 Miuix `AboutPage.kt`：88px 白色 squircle 底 + 74px 我方 favicon；`MiuixDesign` 35px 紫色标题（深色主题为浅紫）；`v0.1.0 (1)` 说明文字。
-- 内容由 2 组 Miuix `Card` + `ArrowPreference` 组成：源代码 / 上游 Miuix / miuix-react；MIT 许可 / 第三方组件与来源 / HyperCeiler OOBE 参考。每个外部链接 `window.open(..., '_blank', 'noopener,noreferrer')`。
-- 滚动折叠：`onScroll` 读取 `scrollTop / hero.offsetHeight` 得 `progress`；`titleOpacity = clamp((progress - .35)/.2)`，`scrolled = progress >= .92`，`glowOpacity = 1 - progress * 1.15`。标题从透明变为固定居中显示，顶栏与返回按钮在接近折叠时出现毛玻璃底，背景淡出至 surface。
-- 底部保留约 52vh（最多 480px）的 `about-tail-space`，保证移动端与桌面都能完成折叠动画；移动端隐藏主标签栏，通过左上角返回按钮回设置。
-- “第三方组件与来源”打开已有 Miuix `OverlayBottomSheet`，列出 compose-miuix-ui/miuix、FireGuo1145/miuix-react、ReChronoRain/HyperCeiler、wxxsfxyzm/InstallerX-Revived 的用途与许可，并注明完整信息在 `THIRD_PARTY_NOTICES.md`。
+## 4. Onboarding 流程
 
-## 6. 主题、字体与状态
+`ui/onboarding/OnboardingFlow.kt` 按 `state.onboardingStage` 在 `SplashScreen` 与 `OnboardingSteps` 间切换。Step 阶段注册 `BackHandler(enabled = true) { state.previousStep() }`；Splash 不拦截系统返回，默认退出 Activity。
 
-- 上游 `MiuixTheme` 把 `MiuixColors` 映射为 `--miuix-*` 变量，并写入 `.miuix-theme-root` 和 `document.documentElement`。
-- `App` 用 `useState` 管理受控 `colorMode`（默认读取 localStorage）；`onColorModeChange` 写回 `miuixdesign:color-mode`。设置页“主题设置”下拉与 OOBE 外观步骤都调用 `setColorMode`。
-- 为避免上游主题根节点 `.miuix-theme-root button { color: inherit }` 的高优先级覆盖，`miuix.css` 末尾补充更明确的 `.miuix-theme-root .miuix-button*` 颜色规则。
-- 上游 `MiuixTheme` 支持浅色、深色、莫奈浅色、莫奈深色；本页设置中可选择它们并即时改变全站主题（包括首页、图标、颜色、文字、设置、关于页、OOBE 后续页）。
-- 本地持久化目前仅包含 `onboarded` 与 `color-mode`；设置页的布局开关、莫奈种子色、OOBE 内的触感/提醒/减弱动效均只保留在本次会话状态中。
+### Splash
 
-## 7. 页面与组件
+`SplashScreen.kt`：
 
-- `App.tsx`：响应式壳、侧栏、主内容区、tab 与设置、OOBE/关于页入口、`SnackbarProvider`。
-- `HomePage.tsx`：25 类左右组件与 20+ 控件；本轮按官方 Home 首屏顺序把 RadioButton 移到进度指示附近，TabRow 结构改为 3 项 + 6 项 + 文本内容。
-- `IconPage.tsx`：36 个上游图标按首字母分组、`demo-icon-grid` 在宽屏 8 列/手机 4 列；新增 20–40 的预览大小 Slider、搜索、点击复制。
-- `ColorPage.tsx`：只用 `useMiuixTheme().colorScheme` 绘制当前主题的 48 个语义色块，不显示 hex 文字；点击仍复制 token 与色值。
-- `TextStylePage.tsx`：四组 14 个文字样式，规格由 px 改为 sp 展示。
-- `SettingsPage.tsx`：主题设置、布局开关、其他（重播引导、关于）。不再包含手机画框、状态栏与旧的关于对话框。
-- `Onboarding.tsx` / `onboarding.css`：`hco-*` 欢迎页 + `ob-*` 四步 OOBE；`hco-glow` 是 Canvas。
-- `AboutPage.tsx` / `about.css`：关于信息页与来源底部面板。
-- `TopAppBar.tsx`：增加 `compactWithSubtitle` 支持。
+- 根 `Box.fillMaxSize()` 内铺 `FlowingAuroraBackground(reduceMotion)`；前景 `Column` 使用 `WindowInsets.safeDrawing` 与水平 padding 32dp。
+- 品牌标记：96dp `Box` 内的装饰 Canvas 圆形底 + 官方 `Icon(MiuixIcons.Theme)`（44dp，`SplashColors.Ink`）；下面是 Miuix `Text` 字标 “MiuixDesign” 与标语。
+- 底部：Miuix `IconButton`，`Modifier.size(70.dp)`、`cornerRadius=35.dp`、`minWidth/minHeight=70.dp`、`backgroundColor=MiuixTheme.colorScheme.primary`、官方 `MiuixIcons.Basic.ArrowRight`（`onPrimary` tint）。70dp/35dp 是需求指定的圆形按钮尺寸。
+- 入场：先等待 120ms，`AnimatedVisibility` 再以 `fadeIn(…, durationMillis=600, delayMillis=60)` + `slideInVertically(…, durationMillis=650)` 显示品牌；`reduceMotion=true` 时使用 `EnterTransition.None` 并立即显示。等待用户点击继续，无自动跳转。
 
-## 8. 测试与截图
+`FlowingAuroraBackground.kt`（唯一装饰性 Canvas 流光）：
 
-- `tests/smoke.mjs`：Node HTTP 临时服务器托管 `site/`，Playwright Core 驱动本机 Edge / Chrome（`BROWSER_PATH` 可覆盖）。11 组断言覆盖欢迎页 Canvas 帧间变化/Logo 动画/箭头时序/点击继续、4 步 OOBE、持久化、宽屏 248px 侧栏与紧凑顶栏、主题切换、首页组件、图标/颜色/文字页、关于页折叠与来源抽屉、设置对外壳的作用、重新体验与 390×844 移动端（含关于页）无溢出。
-- `tests/check-links.mjs`：检查 README / docs / THIRD_PARTY_NOTICES 中本地 Markdown 链接与 HTML img 来源存在。
-- `scripts/capture.mjs`：用同一套临时服务器，初始化已 onboarding / 指定主题状态，截取桌面 1440×960 与移动 390×844 的 27 张 JPEG 截图，包含 about / about-scrolled / about-notices / mobile-about / mobile-about-notices 与两套 OOBE。
+- 基础 `Brush.linearGradient`（Cream → Peach → Rose → Lilac）+ 4 个 `Brush.radialGradient` 光雾圆，中心随 `drift` 缓慢移动；`rememberInfiniteTransition` 16s、`RepeatMode.Reverse`、`LinearEasing`。
+- `reduceMotion=true` 时不创建无限动画，`drift` 固定为 `StaticDrift`，画面静止。
+- **唯一硬编码颜色例外 `SplashColors`** 位于本文件，仅用于启动画面装饰/墨色（主题没有桃粉/紫流光 token，miuix 0.9.4 也没有流光背景组件）；文件顶注释与对象注释解释例外。流光为原创 Canvas/Brush 实现，没有复制 HyperCeiler 源码或 shader。
 
-## 9. 发布流程（GitHub Pages）
+### 四步引导
 
-1. `npm run build` 更新 `site/`；
-2. 运行 `npm test` 与 `npm run test:links`；
-3. 推送源码与 `site/` 到 `main`；
-4. GitHub Pages 托管站点并通过 https://xinya28.github.io/MiuixDesign/ 验证页面、启动欢迎页和关于页。
+`OnboardingSteps.kt` 使用 Miuix `Scaffold` → 固定 `OnboardingHeader` / `AnimatedContent` 页面 / `OnboardingFooter`：
 
-仓库当前没有原生 Release；Android / Windows 示例在 HTML 验收前保持暂缓。
+- **Header**：Miuix `IconButton`（`MiuixIcons.Back`，contentDescription 为“返回上一步”）→ `state.previousStep()`；`showStepProgress=true` 时居中 `Text("%1$d / %2$d")` + `LinearProgressIndicator(progress = (step + 1) / 4f)`，为 false 时两者同时隐藏（仍保留返回与跳过）；`TextButton("跳过引导")` → `state.skip()`。
+- **页面过渡**：`AnimatedContent(targetState = step)`；`reduceMotion=true` 时 `EnterTransition.None togetherWith ExitTransition.None`；否则 forward/back 用 `fadeIn/fadeOut` + 水平滑动（`it / 8`，220/240ms 进入、160/200ms 退出）。
+- **StepPage**：`Column.fillMaxSize().verticalScroll(rememberScrollState())`，每步内容可滚动，Header/Footer 固定；使用 padding 24dp 水平，避免小屏内容被底部按钮遮挡。
+  1. **外观（step 0）**：`StepHeading` + 三个 `Card + RadioButtonPreference`（跟随系统 / 浅色 / 深色）；点击 `state.selectTheme(mode)`，主题实时切换并写 `theme_mode`。
+  2. **隐私（step 1）**：“明亮，但有边界。” + 本地存储说明 + `Card + CheckboxPreference`；Footer 是 `Button("同意并继续", enabled = state.privacyConfirmed)`，未勾选不可用；`nextStep()` 在 `PRIVACY_STEP` 也做同样的状态守卫。
+  3. **偏好（step 2）**：“让它更像你。” + 两个 `Card + SwitchPreference`：减弱动效、显示引导进度；读写见 §3。
+  4. **完成（step 3）**：“一切就绪。” + `Card` 内三个 `BasicComponent` 与 `HorizontalDivider`：外观选择（`ThemeMode.titleRes()`）、隐私已确认、版本 `v%1$s`（参数 `BuildConfig.VERSION_NAME`）；Footer 为 `TextButton("上一步")` + `Button("进入展示")`（`state.enterHome()`）。
 
-## 10. 已知限制
+## 5. 主界面
 
-- 授权：miuix-react 复制时没有许可证；Miuix 官方为 Apache-2.0；HyperCeiler/InstallerX-Revived 仅为视觉与结构参考（AGPL-3.0 / GPL-3.0）。详见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
-- 页面以中文为主，图标名、颜色 token、文字样式 key 保持英文作为组件 API 名称。
-- 从 `file://` 直接打开 `site/index.html` 不支持标准 Vite ES Module；可用 `npm run preview` 或 Pages。
-- UI 是 React 版 Miuix 移植与 CSS 复现，不等同于官方 Compose/Wasm 的逐像素渲染；图标库只移植了上游的 36 个矢量图标和固定字形，没有官方可变字重图标字体。
-- 当前只有 HTML 展示，OOBE 是界面流程演示；Android / Windows 原生示例与 Release 尚未继续。
+`ui/main/MainScreen.kt` 是主壳：
+
+- Miuix `Scaffold`，`topBar = TopAppBar(title, largeTitle)`，`bottomBar = NavigationBar`，`snackbarHost = SnackbarHost(snackbarHostState)`；`snackbarHostState` 由 MainScreen 创建并传给 Showcase / About 的反馈。
+- `NavigationBar` 4 个 `NavigationBarItem`（`RowScope` 扩展）：“展示” / “图标” / “颜色” / “关于”，图标分别用官方 `MiuixIcons.Home`、`GridView`、`Theme`、`Info`。
+- `selectedPage` 用 `rememberSaveable`；`rememberSaveableStateHolder()` 通过 `SaveableStateProvider(key = page.stateKey)` 在切换底部 tab 时保留各页的 `rememberSaveable` 状态（Showcase 当前分类/控件值、图标网格滚动位置等）。这些演示状态不写入 SharedPreferences。
+- 内容区域是 `Box.fillMaxSize().padding(innerPadding)`；`innerPadding` 来自 Scaffold，保证 TopAppBar / NavigationBar 不遮挡内容。
+
+### 5.1 `ShowcasePage.kt`
+
+使用 Miuix `TabRow` 切换三个分类，每个分类在 `Column.verticalScroll` 中用 `SmallTitle` / `Card` 等官方容器：
+
+| 分类 | 实际可交互内容 |
+|------|----------------|
+| 基础控件 | `Button`（主按钮/文字按钮）触发 `SnackbarHostState.showSnackbar`；`IconButton`（收藏，计数）；`Switch` 与 `Checkbox`（开启/勾选状态文案）；`Slider`（进度百分比）；`TextField`（输入并显示）；`LinearProgressIndicator`（确定进度，跟随 Slider 值）与 `Badge` / `BadgedBox`；`HorizontalDivider` 分隔。 |
+| 偏好组件 | `SwitchPreference`、`CheckboxPreference`、`RadioButtonPreference`（选项 A/B/C）各一个或多个，以及 `SliderPreference`（百分比）与 `BasicComponent` 说明；状态用 `rememberSaveable` 持有。 |
+| 反馈与浮层 | `Button` 打开 Miuix `OverlayDialog`（对话框内有 `TextButton("关闭")`，dialog 在 root Scaffold 内）、触发 Snackbar、`LinearProgressIndicator(progress = null)` 不确定进度反馈。 |
+
+所有含原始内容的 Card 都显式传 `insideMargin = PaddingValues(16.dp)`，因为 Miuix `CardDefaults.InsideMargin` 默认是 0；Preference 卡片保持其自带内边距。演示值仅用于展示组件，不改写用户持久化偏好（颜色/界面偏好页除外）。
+
+### 5.2 `IconGalleryPage.kt`
+
+- 静态 `IconItem` 列表共 **32** 个官方图标（4 个 basic + 28 个 extended）；名称与 import 在编写时逐项对照本地 0.9.4 源码。
+- Foundation `LazyVerticalGrid(GridCells.Adaptive(88.dp))` 渲染网格（Miuix 0.9.4 没有网格容器；这是允许的最小布局原语）。每个格子是 `Card` + 官方 `Icon` + Miuix `Text` 标签；格子不挂点击。
+
+### 5.3 `ColorSettingsPage.kt`
+
+- 三个 `Card + RadioButtonPreference` 选择 `ThemeMode.entries`，`onClick = state.selectTheme(mode)`：即时切主题并持久化。
+- 16 个 `ColorSwatch` 用 `MiuixTheme.colorScheme` 真实属性（`primary`、`onPrimary`、`secondary`、`primaryContainer`、`surface`、`background`、`error`、`onSurface`、`outline` 等）作为 `Surface` 背景/内容色，并显示属性名；没有硬编码 hex。
+- “界面偏好” `Card` 内两个 `SwitchPreference` 分别绑定 `reduceMotion` 与 `showStepProgress`，写回既有 preferences。
+
+### 5.4 `AboutPage.kt`
+
+- 头部 `AboutHeader`：88dp 官方 Miuix `Card`（`cornerRadius = CardDefaults.CornerRadius`，即 0.9.4 默认 16dp token；`primaryContainer` / `onPrimaryContainer`）+ 居中 `MiuixIcons.Theme`（44dp）+ `Text` “MiuixDesign”、真实版本 `v0.1.0 (1)`（`BuildConfig.VERSION_NAME` / `VERSION_CODE`）与定位文案。
+- 内容分为“项目来源”“上游项目”“开源与声明”“启动引导”区域；可点击行全部用 Miuix `ArrowPreference` 放在 `Card` 中，不使用 Row+Text+Icon 自造设置项。
+- 4 个外部入口由 `LocalUriHandler.openUri` 打开：项目源码、问题反馈、上游项目、0.9.4 中文组件文档；抛异常时经 `onShowMessage` 走 MainScreen 的 Snackbar，不崩溃。
+- “开源许可证”和“第三方组件与声明”使用 Miuix `OverlayDialog`。许可证正文 + `TextButton("关闭")`；声明正文较长，其内容 `Column` 使用最小 Foundation `verticalScroll(rememberScrollState())` + `heightIn(max = 300.dp)` 限制/滚动，dialog 本身不重写。声明末尾指向 `THIRD_PARTY_NOTICES.md`。
+- “重播启动引导”通过 `onReplayOnboarding` 回调调用 `state.replayOnboarding()`；不直接操作 Activity 或 SharedPreferences。
+
+## 6. UI 硬规则与允许的 Foundation 例外
+
+**硬规则（当前源码遵守）：**
+
+- 界面控件只来自 `miuix-ui` / `miuix-preference` / `miuix-icons` **0.9.4**；不使用 `androidx.compose.material3` 控件。
+- 不写 `Box/Row + clickable` 自造按钮，不用 `Row + Text + Icon` 自造设置项；可点击控件和设置行由 Miuix `Button` / `IconButton` / `TextButton` / `RadioButtonPreference` / `CheckboxPreference` / `SwitchPreference` / `SliderPreference` / `ArrowPreference` / `BasicComponent` 或 `Card`/`OverlayDialog` 承载。
+- 不手写矢量 path；所有应用内图标来自 `miuix-icons:0.9.4` 的 `MiuixIcons` basic/extended。`miuix-icons-symbol` 在 0.9.4 未发布，未引入；未使用 0.9.5 beta/rc。
+- 颜色/字号/圆角使用 `MiuixTheme.colorScheme` / `MiuixTheme.textStyles` / 官方 `CardDefaults.CornerRadius` 或组件默认 token；无 `.sp` 字面量。**唯一的硬编码颜色例外是 `FlowingAuroraBackground.kt` 中的 `SplashColors`**（仅启动装饰/墨色，既有注释说明）。
+
+**允许使用的非 Miuix Foundation / 平台原语及原因：**
+
+| 原语 | 出现位置 | 为什么允许 |
+|------|----------|------------|
+| `Canvas` / `Brush.linearGradient` / `Brush.radialGradient` | `FlowingAuroraBackground.kt`、`SplashScreen.BrandMark` | Miuix 0.9.4 没有流光背景/装饰品牌底组件；仅做装饰绘制，不承载点击/文本。 |
+| `LazyVerticalGrid` / `GridCells` / `items` | `IconGalleryPage.kt` | Miuix 没有网格容器；只作为静态图标网格布局。 |
+| `Column` / `Row` / `Box` / `Spacer`、`fillMaxSize` / `fillMaxWidth` / `weight` / `padding` / `size`、`Arrangement`、`Alignment` | 各页面 | 无对应 Miuix 容器的纯布局；不加交互修饰符。 |
+| `rememberScrollState` / `verticalScroll` / `heightIn` | `OnboardingSteps`、`ShowcasePage`、`AboutPage` 的声明正文 | 页面可滚动防小屏遮挡；`OverlayDialog` 没有滚动容器，声明正文用高度上限 + 滚动保持完整可读。 |
+| `AnimatedContent` / `AnimatedVisibility` / `fadeIn` / `fadeOut` / `slideInHorizontally` / `slideOutHorizontally` / `slideInVertically` / `togetherWith` | `SplashScreen`、`OnboardingSteps` | 克制的页面/品牌入场过渡；来自已解析的 Compose animation，不是 Material3 控件。 |
+| `WindowInsets.safeDrawing` / `windowInsetsPadding`、`BackHandler`、`LocalUriHandler`、`LocalView` | Splash / OOBE / About / SystemBarAppearance | 系统 inset、返回手势与外部链接的平台集成；非 UI 组件库。 |
+
+静态扫描当前 `app/src/main/java`：无 `material3`、无 `clickable`、无 `.sp`；`Color(0x` 仅出现在 `FlowingAuroraBackground.kt` 的 `SplashColors`。
+
+## 7. 资源、版本与图标
+
+- `res/values/strings.xml`：所有可见界面文案与 contentDescription 的简体中文资源，共 155 个 `string` key；静态检查确认全部被 Kotlin 引用、无缺失。增加/改名文案须同步资源与引用。
+- `res/values/themes.xml`：平台 `android:style/Theme.Material.Light.NoActionBar` 仅作为窗口主题占位；不是 Material3 Compose 控件。
+- `AndroidManifest.xml`：唯一 `MainActivity`，`android:icon="@mipmap/ic_launcher"`。`res/mipmap-xxxhdpi/ic_launcher.png` 为官方 Miuix 0.9.4 example 的 720×720 PNG 原字节复用（Apache-2.0，见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)）。
+- `app/lint.xml`：仅对上述官方全不透明 PNG 忽略 `IconLauncherShape` 设计提示并注释原因；`MissingApplicationIcon` 已消失。
+- `BuildFeatures.buildConfig=true`；`versionCode=1`、`versionName=0.1.0` 来自 Gradle；完成页与 About 页直接读取 `BuildConfig`，不硬编码版本文案。
+- `docs/screenshots/` 保存 35 张最终截图；来源、运行结果与限制见 [VERIFICATION.md](VERIFICATION.md)。
